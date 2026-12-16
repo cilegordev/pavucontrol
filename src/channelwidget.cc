@@ -35,9 +35,9 @@ ChannelWidget::ChannelWidget(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Bu
     volumeScaleEnabled(true),
     last(false) {
 
-    channelLabel = x->get_widget<Gtk::Label>("channelLabel");
-    volumeLabel = x->get_widget<Gtk::Label>("volumeLabel");
-    volumeScale = x->get_widget<Gtk::Scale>("volumeScale");
+    x->get_widget("channelLabel", channelLabel);
+    x->get_widget("volumeLabel", volumeLabel);
+    x->get_widget("volumeScale", volumeScale);
 
     volumeScale->set_range((double)PA_VOLUME_MUTED, (double)PA_VOLUME_UI_MAX);
     volumeScale->set_value((double)PA_VOLUME_NORM);
@@ -49,8 +49,8 @@ ChannelWidget::ChannelWidget(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Bu
 
 ChannelWidget* ChannelWidget::createOne(MinimalStreamWidget *owner, int channelIndex, pa_channel_position channelPosition, bool can_decibel) {
     ChannelWidget* w;
-    Glib::RefPtr<Gtk::Builder> x = Gtk::Builder::create_from_resource("/org/pulseaudio/pavucontrol/ui/channelwidget.ui", "channelWidget");
-    w = Gtk::Builder::get_widget_derived<ChannelWidget>(x, "channelWidget");
+    Glib::RefPtr<Gtk::Builder> x = Gtk::Builder::create_from_resource("/org/pulseaudio/pavucontrol/ui/channelwidget.ui");
+    x->get_widget_derived("channelWidget", w);
     w->reference();
 
     w->channel = channelIndex;
@@ -73,8 +73,8 @@ void ChannelWidget::create(MinimalStreamWidget *owner, const pa_channel_map &m, 
         Gtk::Requisition minimumSize;
         Gtk::Requisition naturalSize;
         widgets[i]->channelLabel->get_preferred_size(minimumSize, naturalSize);
-        if (naturalSize.get_width() > maxLabelWidth)
-            maxLabelWidth = naturalSize.get_width();
+        if (naturalSize.width > maxLabelWidth)
+            maxLabelWidth = naturalSize.width;
     }
 
     widgets[m.channels - 1]->last = true;

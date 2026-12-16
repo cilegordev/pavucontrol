@@ -28,16 +28,23 @@
 #include "pavucontrol.h"
 #include "mainwindow.h"
 
-static PavuApplication globalInstance;
+/* Gtk::Application can't be constructed before the C++ wrappers are set up, so
+ * it can't be a plain static object. It's created in main() instead. */
+static Glib::RefPtr<PavuApplication> globalInstance;
 
 PavuApplication&
 PavuApplication::get_instance()
 {
-    return globalInstance;
+    return *globalInstance.get();
+}
+
+Glib::RefPtr<PavuApplication> PavuApplication::create()
+{
+    return Glib::RefPtr<PavuApplication>(new PavuApplication());
 }
 
 PavuApplication::PavuApplication() :
-    Gtk::Application("org.pulseaudio.pavucontrol", Gio::Application::Flags::HANDLES_COMMAND_LINE),
+    Gtk::Application("org.pulseaudio.pavucontrol", Gio::APPLICATION_HANDLES_COMMAND_LINE),
     mainWindow(NULL),
     retry(false),
     maximize(false),
@@ -57,8 +64,8 @@ MainWindow* PavuApplication::create_window()
 
     MainWindow* pavucontrol_window = pavucontrol_get_window(m, maximize, retry, tab);
 
-    pavucontrol_window->signal_close_request().connect(sigc::mem_fun(*this,
-                     &PavuApplication::on_close_window), true);
+    pavucontrol_window->signal_delete_event().connect(sigc::mem_fun(*this,
+                     &PavuApplication::on_close_window), false);
 
     return pavucontrol_window;
 }
@@ -91,7 +98,7 @@ void PavuApplication::on_activate()
  * exiting : when the last registered window of Gtk::Application is closed,
  * the application's run() function returns.
  */
-bool PavuApplication::on_close_window()
+bool PavuApplication::on_close_window(GdkEventAny*)
 {
     delete mainWindow;
     mainWindow = NULL;
@@ -149,34 +156,34 @@ int main(int argc, char *argv[]) {
     signal(SIGPIPE, SIG_IGN);
 
     /* Create the application */
-    globalInstance = PavuApplication();
+    globalInstance = PavuApplication::create();
 
     /* Add command-line options */
-    globalInstance.add_main_option_entry(
-        Gio::Application::OptionType::INT,
+    globalInstance->add_main_option_entry(
+        Gio::Application::OPTION_TYPE_INT,
         "tab", 't',
         _("Select a specific tab on load."),
         _("number"));
 
-    globalInstance.add_main_option_entry(
-        Gio::Application::OptionType::BOOL,
+    globalInstance->add_main_option_entry(
+        Gio::Application::OPTION_TYPE_BOOL,
         "retry", 'r',
         _("Retry forever if pa quits (every 5 seconds)."));
 
-    globalInstance.add_main_option_entry(
-        Gio::Application::OptionType::BOOL,
+    globalInstance->add_main_option_entry(
+        Gio::Application::OPTION_TYPE_BOOL,
         "maximize", 'm',
         _("Maximize the window."));
 
-    globalInstance.add_main_option_entry(
-        Gio::Application::OptionType::BOOL,
+    globalInstance->add_main_option_entry(
+        Gio::Application::OPTION_TYPE_BOOL,
         "version", 'v',
         _("Show version."));
 
     /* Connect to the "on_command_line" signal which is fired
      * when the application receives command-line arguments
      */
-    globalInstance.signal_command_line().connect(sigc::bind(sigc::ptr_fun(&on_command_line), &globalInstance), false);
+    globalInstance->signal_command_line().connect(sigc::bind(sigc::ptr_fun(&on_command_line), globalInstance.get()), false);
 
     /* Run the application.
      * In the first launched instance, this will return when its window is
@@ -185,5 +192,7 @@ int main(int argc, char *argv[]) {
      * Handling a new request consists of presenting the existing window (and
      * optionally, select a tab).
      */
-    return globalInstance.run(argc, argv);
+    int ret = globalInstance->run(argc, argv);
+    globalInstance.reset();
+    return ret;
 }

@@ -30,16 +30,17 @@
 CardWidget::CardWidget(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Builder>& x) :
     Gtk::Box(cobject) {
 
-    nameLabel = x->get_widget<Gtk::Label>("cardNameLabel");
-    profileList = x->get_widget<Gtk::ComboBox>("profileList");
-    iconImage = x->get_widget<Gtk::Image>("cardIconImage");
-    codecBox = x->get_widget<Gtk::Box>("codecBox");
-    codecList = x->get_widget<Gtk::ComboBox>("codecList");
-    profileLockToggleButton = x->get_widget<Gtk::ToggleButton>("profileLockToggleButton");
+    x->get_widget("cardNameLabel", nameLabel);
+    x->get_widget("profileList", profileList);
+    x->get_widget("cardIconImage", iconImage);
+    x->get_widget("codecBox", codecBox);
+    x->get_widget("codecList", codecList);
+    x->get_widget("profileLockToggleButton", profileLockToggleButton);
 
     profileListStore = Gtk::ListStore::create(profileModel);
     profileList->set_model(profileListStore);
     profileList->pack_start(profileModel.desc);
+    set_combo_ellipsize(profileList);
 
     profileList->signal_changed().connect( sigc::mem_fun(*this, &CardWidget::onProfileChange));
 
@@ -48,6 +49,7 @@ CardWidget::CardWidget(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Builder>
     codecListStore = Gtk::ListStore::create(codecModel);
     codecList->set_model(codecListStore);
     codecList->pack_start(codecModel.desc);
+    set_combo_ellipsize(codecList);
 
     codecList->signal_changed().connect( sigc::mem_fun(*this, &CardWidget::onCodecChange));
 
@@ -60,8 +62,8 @@ CardWidget::CardWidget(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Builder>
 
 CardWidget* CardWidget::create() {
     CardWidget* w;
-    Glib::RefPtr<Gtk::Builder> x = Gtk::Builder::create_from_resource("/org/pulseaudio/pavucontrol/ui/cardwidget.ui", "cardWidget");
-    w = Gtk::Builder::get_widget_derived<CardWidget>(x, "cardWidget");
+    Glib::RefPtr<Gtk::Builder> x = Gtk::Builder::create_from_resource("/org/pulseaudio/pavucontrol/ui/cardwidget.ui");
+    x->get_widget_derived("cardWidget", w);
     w->reference();
     return w;
 }

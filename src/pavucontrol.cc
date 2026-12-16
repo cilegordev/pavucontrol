@@ -50,26 +50,21 @@ static int tab_number = 0;
 static bool retry = false;
 static int reconnect_timeout = 1;
 
-void show_error_finish (const Glib::RefPtr<Gio::AsyncResult>& result) {
-    PavuApplication::get_instance().quit();
-}
-
 void show_error(Gtk::Widget* widget, const char *txt) {
-    Gtk::Root *root = widget->get_root();
     char buf[256];
 
     snprintf(buf, sizeof(buf), "%s: %s", txt, pa_strerror(pa_context_errno(context)));
 
-    auto dialog = Gtk::AlertDialog::create(buf);
-    dialog->set_modal(true);
-    if (GTK_IS_WINDOW(root->gobj())) {
-        GtkWindow* w = (GtkWindow*) root->gobj();
-        Gtk::Window* window = Glib::wrap(w);
+    Gtk::Window* window = widget ? dynamic_cast<Gtk::Window*>(widget->get_toplevel()) : nullptr;
+
+    Gtk::MessageDialog dialog(buf, false, Gtk::MESSAGE_ERROR, Gtk::BUTTONS_CLOSE, true);
+    if (window) {
+        dialog.set_transient_for(*window);
         window->present();
-        dialog->choose(*window, sigc::ptr_fun(show_error_finish));
-    } else {
-        dialog->choose(sigc::ptr_fun(show_error_finish));
     }
+    dialog.run();
+
+    PavuApplication::get_instance().quit();
 }
 
 static void dec_outstanding(MainWindow *w) {
@@ -77,7 +72,8 @@ static void dec_outstanding(MainWindow *w) {
         return;
 
     if (--n_outstanding <= 0) {
-        w->set_cursor(Gdk::Cursor::create("default"));;
+        if (w->get_window())
+            w->get_window()->set_cursor();
         w->setConnectionState(true);
     }
 }
