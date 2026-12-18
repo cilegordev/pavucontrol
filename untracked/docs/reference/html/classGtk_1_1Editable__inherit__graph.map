@@ -1,0 +1,11 @@
+<map id="Gtk::Editable" name="Gtk::Editable">
+<area shape="rect" id="Node000001" title="Base class for text&#45;editing widgets." alt="" coords="93,79,200,104"/>
+<area shape="rect" id="Node000003" href="$classGtk_1_1Entry.html" title="A single line text entry field." alt="" coords="103,152,190,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="149,118,149,152,144,152,144,118"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="89,5,204,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,44,149,79,144,79,144,44"/>
+<area shape="rect" id="Node000004" href="$classGtk_1_1SearchEntry.html" title="This is a subclass of Gtk::Entry that has been tailored for use as a search entry." alt="" coords="5,225,136,251"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="126,189,85,227,81,223,123,185"/>
+<area shape="rect" id="Node000005" href="$classGtk_1_1SpinButton.html" title="numeric Entry with up/down buttons Slightly misnamed, this should be called a SpinEntry." alt="" coords="161,225,285,251"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="171,185,212,223,208,227,167,189"/>
+</map>

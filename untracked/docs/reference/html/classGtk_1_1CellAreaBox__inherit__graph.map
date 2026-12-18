@@ -1,0 +1,17 @@
+<map id="Gtk::CellAreaBox" name="Gtk::CellAreaBox">
+<area shape="rect" id="Node000001" title="A cell area that renders CellRenderers into a row or a colum, depending on its orientation." alt="" coords="239,225,372,251"/>
+<area shape="rect" id="Node000002" href="$classGtk_1_1CellArea.html" title="An abstract base class for laying out CellRenderers." alt="" coords="182,152,290,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="259,185,296,223,292,227,255,189"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,79,104,104"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="97,106,207,149,205,154,95,111"/>
+<area shape="rect" id="Node000004" href="$classGtk_1_1Buildable.html" title="A base class for objects that can be built by Gtk::Builder." alt="" coords="128,79,243,104"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="204,114,230,150,226,153,200,117"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="271,5,385,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="294,39,210,81,207,76,292,34"/>
+<area shape="rect" id="Node000006" href="$classGtk_1_1CellLayout.html" title="An interface for packing cells." alt="" coords="267,79,389,104"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="331,44,331,79,325,79,325,44"/>
+<area shape="rect" id="Node000007" href="$classGtk_1_1Orientable.html" title="This interface is implemented by all widgets that can be oriented horizontally or vertically." alt="" coords="339,152,461,177"/>
+<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="364,36,386,54,404,77,410,97,411,118,406,152,401,151,405,118,404,98,399,80,383,58,361,40"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="304,114,253,154,249,150,301,110"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="375,188,322,227,319,223,372,183"/>
+</map>

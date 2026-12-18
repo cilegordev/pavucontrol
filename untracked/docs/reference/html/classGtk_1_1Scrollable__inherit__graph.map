@@ -1,0 +1,19 @@
+<map id="Gtk::Scrollable" name="Gtk::Scrollable">
+<area shape="rect" id="Node000001" title="This interface is implemented by widgets with native scrolling ability." alt="" coords="332,79,449,104"/>
+<area shape="rect" id="Node000003" href="$classGtk_1_1IconView.html" title="The IconView provides an alternative view of a list model." alt="" coords="5,152,117,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="325,109,115,154,114,149,324,104"/>
+<area shape="rect" id="Node000004" href="$classGtk_1_1Layout.html" title="Infinite scrollable area containing child widgets and/or custom drawing." alt="" coords="142,152,239,177"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="346,111,224,154,222,149,345,106"/>
+<area shape="rect" id="Node000005" href="$classGtk_1_1TextView.html" title="Multi&#45;line text editing widget." alt="" coords="264,152,376,177"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="371,116,333,154,330,150,367,112"/>
+<area shape="rect" id="Node000006" href="$classGtk_1_1ToolPalette.html" title="A ToolPalette allows you to add ToolItems to a palette&#45;like container with various categories and dra..." alt="" coords="399,152,523,177"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="414,112,452,150,448,154,410,116"/>
+<area shape="rect" id="Node000007" href="$classGtk_1_1TreeView.html" title="The TreeView widget displays the model (Gtk::TreeModel) data and allows the user to interact with it." alt="" coords="548,152,660,177"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="439,106,570,149,569,154,437,111"/>
+<area shape="rect" id="Node000009" href="$classGtk_1_1Viewport.html" title="An adapter which makes widgets scrollable." alt="" coords="685,152,795,177"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="460,104,685,150,684,155,459,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="333,5,448,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="393,44,393,79,388,79,388,44"/>
+<area shape="rect" id="Node000008" href="$classGtk_1_1ListViewText.html" title="A simple listbox which presents some lines of information in columns and lets the user select some of..." alt="" coords="537,225,671,251"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="607,191,607,225,601,225,601,191"/>
+</map>

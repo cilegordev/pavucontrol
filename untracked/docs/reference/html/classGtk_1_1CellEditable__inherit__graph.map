@@ -1,0 +1,17 @@
+<map id="Gtk::CellEditable" name="Gtk::CellEditable">
+<area shape="rect" id="Node000001" title="Interface for widgets which are used for editing cells." alt="" coords="297,79,427,104"/>
+<area shape="rect" id="Node000003" href="$classGtk_1_1ComboBox.html" title="A widget used to choose from a list of items." alt="" coords="217,152,341,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="340,115,295,154,291,150,337,111"/>
+<area shape="rect" id="Node000006" href="$classGtk_1_1Entry.html" title="A single line text entry field." alt="" coords="401,152,488,177"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="387,111,433,150,429,154,384,115"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="305,5,419,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="365,44,365,79,359,79,359,44"/>
+<area shape="rect" id="Node000004" href="$classGtk_1_1AppChooserButton.html" title="A button to launch an application chooser dialog." alt="" coords="5,225,180,251"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="238,185,124,228,122,223,236,180"/>
+<area shape="rect" id="Node000005" href="$classGtk_1_1ComboBoxText.html" title="This is a simple variant of ComboBox that hides the model&#45;view complexity for simple text&#45;only use ca..." alt="" coords="204,225,355,251"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="282,191,282,225,277,225,277,191"/>
+<area shape="rect" id="Node000007" href="$classGtk_1_1SearchEntry.html" title="This is a subclass of Gtk::Entry that has been tailored for use as a search entry." alt="" coords="379,225,510,251"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="447,191,447,225,442,225,442,191"/>
+<area shape="rect" id="Node000008" href="$classGtk_1_1SpinButton.html" title="numeric Entry with up/down buttons Slightly misnamed, this should be called a SpinEntry." alt="" coords="535,225,659,251"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="482,181,573,223,571,228,480,185"/>
+</map>

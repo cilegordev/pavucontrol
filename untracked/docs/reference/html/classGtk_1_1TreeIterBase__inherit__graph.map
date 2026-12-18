@@ -1,0 +1,9 @@
+<map id="Gtk::TreeIterBase" name="Gtk::TreeIterBase">
+<area shape="rect" id="Node000001" title=" " alt="" coords="103,5,238,31"/>
+<area shape="rect" id="Node000002" href="$classGtk_1_1TreeIter.html" title="A Gtk::TreeModel::iterator is a reference to a specific node on a specific model." alt="" coords="119,79,222,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,44,173,79,168,79,168,44"/>
+<area shape="rect" id="Node000003" href="$classGtk_1_1TreeNodeChildren.html" title="typedefed as TreeModel::Children." alt="" coords="5,152,173,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="149,115,104,154,101,150,146,111"/>
+<area shape="rect" id="Node000004" href="$classGtk_1_1TreeRow.html" title="Typedefed as TreeModel::Row." alt="" coords="198,152,306,177"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="196,111,240,150,237,154,192,115"/>
+</map>

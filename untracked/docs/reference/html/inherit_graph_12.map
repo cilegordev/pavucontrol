@@ -1,0 +1,21 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,203,92,228"/>
+<area shape="rect" id="Node000001" href="$classGdk_1_1GLError.html" title=" " alt="" coords="181,5,285,31"/>
+<area shape="poly" id="edge318_Node000000_Node000001" title=" " alt="" coords="54,188,65,155,82,114,106,74,138,40,158,28,180,21,182,26,161,33,142,44,110,77,87,117,70,156,59,190"/>
+<area shape="rect" id="Node000002" href="$classGdk_1_1PixbufError.html" title="Exception class for Gdk::Pixbuf errors." alt="" coords="169,55,297,80"/>
+<area shape="poly" id="edge319_Node000000_Node000002" title=" " alt="" coords="59,189,90,138,112,112,139,89,168,75,170,80,141,94,116,115,94,141,64,192"/>
+<area shape="rect" id="Node000003" href="$classGtk_1_1BuilderError.html" title="Exception class for Gdk::Builder errors." alt="" coords="168,104,299,129"/>
+<area shape="poly" id="edge320_Node000000_Node000003" title=" " alt="" coords="70,191,101,163,139,138,167,127,169,132,141,143,104,168,73,195"/>
+<area shape="rect" id="Node000004" href="$classGtk_1_1CssProviderError.html" title="Exception class for Gtk::CssProvider errors." alt="" coords="153,153,314,179"/>
+<area shape="poly" id="edge321_Node000000_Node000004" title=" " alt="" coords="105,197,139,187,182,176,183,181,141,193,106,202"/>
+<area shape="rect" id="Node000005" href="$classGtk_1_1FileChooserError.html" title="Exception class for Gdk::FileChooser errors." alt="" coords="153,203,313,228"/>
+<area shape="poly" id="edge322_Node000000_Node000005" title=" " alt="" coords="106,213,153,213,153,218,106,218"/>
+<area shape="rect" id="Node000006" href="$classGtk_1_1IconThemeError.html" title="Exception class for Gtk::IconTheme errors." alt="" coords="155,252,311,277"/>
+<area shape="poly" id="edge323_Node000000_Node000006" title=" " alt="" coords="106,228,186,249,184,254,105,233"/>
+<area shape="rect" id="Node000007" href="$classGtk_1_1PrintError.html" title=" " alt="" coords="176,301,291,327"/>
+<area shape="poly" id="edge324_Node000000_Node000007" title=" " alt="" coords="74,235,104,262,141,286,177,300,175,305,139,291,101,266,70,240"/>
+<area shape="rect" id="Node000008" href="$classGtk_1_1RecentChooserError.html" title="Exception class for Gtk::RecentChooser errors." alt="" coords="142,351,325,376"/>
+<area shape="poly" id="edge325_Node000000_Node000008" title=" " alt="" coords="64,239,95,289,116,314,141,336,166,348,164,353,139,340,113,318,91,292,60,242"/>
+<area shape="rect" id="Node000009" href="$classGtk_1_1RecentManagerError.html" title="Exception class for Gtk::RecentManager errors." alt="" coords="140,400,327,425"/>
+<area shape="poly" id="edge326_Node000000_Node000009" title=" " alt="" coords="59,241,70,274,87,313,111,352,142,385,163,398,160,402,138,389,106,355,82,316,65,276,54,243"/>
+</map>

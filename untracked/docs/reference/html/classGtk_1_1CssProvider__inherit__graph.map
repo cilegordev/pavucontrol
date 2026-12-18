@@ -1,0 +1,9 @@
+<map id="Gtk::CssProvider" name="Gtk::CssProvider">
+<area shape="rect" id="Node000001" title="CSS&#45;like styling for widgets, implementing the StyleProvider base class." alt="" coords="61,152,192,177"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,104,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,112,117,150,113,154,75,116"/>
+<area shape="rect" id="Node000003" href="$classGtk_1_1StyleProvider.html" title="This is a base class used to provide style information to a StyleContext." alt="" coords="129,79,269,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="179,116,140,154,136,150,175,112"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="141,5,256,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="201,44,201,79,196,79,196,44"/>
+</map>

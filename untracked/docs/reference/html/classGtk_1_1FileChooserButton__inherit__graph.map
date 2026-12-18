@@ -1,0 +1,27 @@
+<map id="Gtk::FileChooserButton" name="Gtk::FileChooserButton">
+<area shape="rect" id="Node000001" title="A button to launch a file chooser dialog." alt="" coords="351,445,523,471"/>
+<area shape="rect" id="Node000002" href="$classGtk_1_1HBox.html" title="Horizontal Box for laying widgets in a horizontal row." alt="" coords="353,372,441,397"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="413,408,433,444,429,447,408,411"/>
+<area shape="rect" id="Node000003" href="$classGtk_1_1Box.html" title="The Box widget organizes child widgets into a rectangular area." alt="" coords="347,299,426,324"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="393,337,398,371,393,372,388,338"/>
+<area shape="rect" id="Node000004" href="$classGtk_1_1Container.html" title="Abstract container class." alt="" coords="215,225,331,251"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="305,256,370,296,367,301,302,260"/>
+<area shape="rect" id="Node000005" href="$classGtk_1_1Widget.html" title="Abstract Widget (Base class for all widgets)" alt="" coords="169,152,268,177"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="238,187,267,224,262,227,234,190"/>
+<area shape="rect" id="Node000006" href="$classGtk_1_1Object.html" title="Gtk::Object is the base class for all widgets, and for a few non&#45;widget objects such as Gtk::Adjustme..." alt="" coords="7,79,102,104"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="95,107,193,149,191,154,93,112"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="5,5,104,31"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="57,44,57,79,52,79,52,44"/>
+<area shape="rect" id="Node000008" href="$classGtk_1_1Buildable.html" title="A base class for objects that can be built by Gtk::Builder." alt="" coords="127,79,241,104"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="198,115,215,151,211,153,193,118"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="381,5,496,31"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="385,37,226,81,225,76,384,32"/>
+<area shape="rect" id="Node000011" href="$classGtk_1_1Orientable.html" title="This interface is implemented by all widgets that can be oriented horizontally or vertically." alt="" coords="329,152,450,177"/>
+<area shape="poly" id="edge11_Node000011_Node000009" title=" " alt="" coords="434,45,416,105,397,153,392,151,411,103,429,43"/>
+<area shape="rect" id="Node000012" href="$classGtk_1_1FileChooser.html" title="Gtk::FileChooser is an interface that can be implemented by file selection widgets." alt="" coords="425,225,554,251"/>
+<area shape="poly" id="edge13_Node000012_Node000009" title=" " alt="" coords="447,44,489,224,484,226,442,45"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="265,79,401,104"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="305,113,239,154,236,150,302,109"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="392,191,390,299,384,298,386,191"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="487,265,456,398,443,446,438,445,451,397,481,264"/>
+</map>

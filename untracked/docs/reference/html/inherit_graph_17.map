@@ -1,0 +1,9 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classGtk_1_1ChildPropertyProxy__Base.html" title=" " alt="" coords="5,63,223,88"/>
+<area shape="rect" id="Node000001" href="$classGtk_1_1ChildPropertyProxy.html" title="A ChildPropertyProxy can be used to get and set the value of a GtkContainer&#39;s child property." alt="" coords="271,5,487,31"/>
+<area shape="poly" id="edge328_Node000000_Node000001" title=" " alt="" coords="186,57,319,28,320,33,187,62"/>
+<area shape="rect" id="Node000002" href="$classGtk_1_1ChildPropertyProxy__ReadOnly.html" title="See ChildPropertyProxy()." alt="" coords="289,55,468,95"/>
+<area shape="poly" id="edge329_Node000000_Node000002" title=" " alt="" coords="237,73,289,73,289,78,237,78"/>
+<area shape="rect" id="Node000003" href="$classGtk_1_1ChildPropertyProxy__WriteOnly.html" title="See ChildPropertyProxy()." alt="" coords="289,119,468,159"/>
+<area shape="poly" id="edge330_Node000000_Node000003" title=" " alt="" coords="182,89,296,117,294,122,180,94"/>
+</map>

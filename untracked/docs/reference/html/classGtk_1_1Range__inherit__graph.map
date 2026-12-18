@@ -1,0 +1,27 @@
+<map id="Gtk::Range" name="Gtk::Range">
+<area shape="rect" id="Node000001" title="Base class for widgets which visualize an adjustment." alt="" coords="197,225,291,251"/>
+<area shape="rect" id="Node000008" href="$classGtk_1_1Scale.html" title="A slider widget for selecting a value from a range." alt="" coords="133,299,221,324"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="225,263,190,300,186,297,222,259"/>
+<area shape="rect" id="Node000011" href="$classGtk_1_1Scrollbar.html" title="A Scrollbar." alt="" coords="255,299,366,324"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="266,259,302,297,298,300,263,263"/>
+<area shape="rect" id="Node000002" href="$classGtk_1_1Widget.html" title="Abstract Widget (Base class for all widgets)" alt="" coords="195,152,293,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="247,191,247,225,241,225,241,191"/>
+<area shape="rect" id="Node000003" href="$classGtk_1_1Object.html" title="Gtk::Object is the base class for all widgets, and for a few non&#45;widget objects such as Gtk::Adjustme..." alt="" coords="67,79,162,104"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="149,108,224,149,222,154,146,113"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="65,5,164,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="117,44,117,79,112,79,112,44"/>
+<area shape="rect" id="Node000005" href="$classGtk_1_1Buildable.html" title="A base class for objects that can be built by Gtk::Builder." alt="" coords="187,79,301,104"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="247,118,247,152,241,152,241,118"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="188,5,303,31"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="248,45,247,79,242,78,242,44"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="325,79,461,104"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="358,112,270,154,267,149,356,107"/>
+<area shape="rect" id="Node000009" href="$classGtk_1_1HScale.html" title="A horizontal slider for selecting values." alt="" coords="5,372,104,397"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="147,333,76,374,73,369,145,328"/>
+<area shape="rect" id="Node000010" href="$classGtk_1_1VScale.html" title="A vertical slider for selecting values." alt="" coords="129,372,226,397"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="180,338,180,372,175,372,175,338"/>
+<area shape="rect" id="Node000012" href="$classGtk_1_1HScrollbar.html" title="A horizontal scrollbar." alt="" coords="251,372,371,397"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="313,338,313,372,308,372,308,338"/>
+<area shape="rect" id="Node000013" href="$classGtk_1_1VScrollbar.html" title="A vertical scrollbar." alt="" coords="395,372,514,397"/>
+<area shape="poly" id="edge12_Node000011_Node000013" title=" " alt="" coords="347,328,432,369,430,374,345,332"/>
+</map>

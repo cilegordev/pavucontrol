@@ -1,0 +1,58 @@
+<map id="Gtk::Box" name="Gtk::Box">
+<area shape="rect" id="Node000001" title="The Box widget organizes child widgets into a rectangular area." alt="" coords="685,228,764,253"/>
+<area shape="rect" id="Node000010" href="$classGtk_1_1AppChooserWidget.html" title="An application chooser widget that can be embedded in other widgets." alt="" coords="813,5,991,31"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="727,214,736,175,752,128,776,81,792,59,810,40,828,28,831,33,814,44,796,63,780,84,756,130,741,177,733,215"/>
+<area shape="rect" id="Node000011" href="$classGtk_1_1ButtonBox.html" title="A container for arranging buttons." alt="" coords="841,55,963,80"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="731,214,759,151,782,118,810,89,840,74,842,79,814,93,786,121,764,154,736,216"/>
+<area shape="rect" id="Node000014" href="$classGtk_1_1FontChooserWidget.html" title="A dialog box for selecting fonts." alt="" coords="812,104,992,129"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="739,215,769,175,788,155,811,138,835,127,837,132,813,143,792,159,773,179,743,218"/>
+<area shape="rect" id="Node000015" href="$classGtk_1_1HBox.html" title="Horizontal Box for laying widgets in a horizontal row." alt="" coords="858,153,946,179"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="754,218,811,188,857,173,859,178,813,192,757,223"/>
+<area shape="rect" id="Node000019" href="$classGtk_1_1ShortcutLabel.html" title="Displays a keyboard shortcut." alt="" coords="831,203,973,228"/>
+<area shape="poly" id="edge19_Node000001_Node000019" title=" " alt="" coords="777,231,830,223,831,228,778,236"/>
+<area shape="rect" id="Node000020" href="$classGtk_1_1ShortcutsGroup.html" title="Represents a group of shortcuts in a ShortcutsWindow." alt="" coords="825,252,979,277"/>
+<area shape="poly" id="edge20_Node000001_Node000020" title=" " alt="" coords="778,245,825,252,825,257,778,250"/>
+<area shape="rect" id="Node000021" href="$classGtk_1_1ShortcutsSection.html" title="Represents an application mode in a ShortcutsWindow." alt="" coords="821,301,983,327"/>
+<area shape="poly" id="edge21_Node000001_Node000021" title=" " alt="" coords="759,258,813,286,849,299,848,304,811,291,756,263"/>
+<area shape="rect" id="Node000022" href="$classGtk_1_1ShortcutsShortcut.html" title="Represents a keyboard shortcut in a ShortcutsWindow." alt="" coords="818,351,986,376"/>
+<area shape="poly" id="edge22_Node000001_Node000022" title=" " alt="" coords="743,263,773,302,792,321,813,337,837,348,835,353,811,342,788,325,769,305,739,266"/>
+<area shape="rect" id="Node000023" href="$classGtk_1_1StackSwitcher.html" title="A controller for a Gtk::Stack." alt="" coords="829,400,975,425"/>
+<area shape="poly" id="edge23_Node000001_Node000023" title=" " alt="" coords="737,266,764,327,786,359,814,387,833,398,830,402,810,391,782,363,760,330,732,268"/>
+<area shape="rect" id="Node000024" href="$classGtk_1_1VBox.html" title="Vertical Box for laying widgets in a vertical row." alt="" coords="859,449,945,475"/>
+<area shape="poly" id="edge24_Node000001_Node000024" title=" " alt="" coords="733,267,741,305,757,351,780,397,796,418,814,436,835,449,859,456,858,461,833,454,810,440,792,421,776,400,752,353,736,306,727,268"/>
+<area shape="rect" id="Node000002" href="$classGtk_1_1Container.html" title="Abstract container class." alt="" coords="521,199,637,224"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="651,223,686,230,685,235,650,228"/>
+<area shape="rect" id="Node000003" href="$classGtk_1_1Widget.html" title="Abstract Widget (Base class for all widgets)" alt="" coords="363,196,462,221"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="476,207,521,208,521,213,476,212"/>
+<area shape="rect" id="Node000004" href="$classGtk_1_1Object.html" title="Gtk::Object is the base class for all widgets, and for a few non&#45;widget objects such as Gtk::Adjustme..." alt="" coords="189,143,283,168"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="293,169,371,193,369,199,291,175"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="13,143,112,168"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="126,153,188,153,188,158,126,158"/>
+<area shape="rect" id="Node000006" href="$classGtk_1_1Buildable.html" title="A base class for objects that can be built by Gtk::Builder." alt="" coords="179,192,293,217"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="307,204,363,205,363,210,307,209"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="5,241,120,267"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="120,235,190,215,191,220,122,240"/>
+<area shape="rect" id="Node000009" href="$classGtk_1_1Orientable.html" title="This interface is implemented by all widgets that can be oriented horizontally or vertically." alt="" coords="352,280,473,305"/>
+<area shape="poly" id="edge9_Node000009_Node000007" title=" " alt="" coords="125,267,168,275,265,285,352,289,351,294,264,290,168,281,124,272"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="168,241,304,267"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="299,235,362,219,363,224,300,240"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="486,278,685,244,686,250,487,283"/>
+<area shape="rect" id="Node000012" href="$classGtk_1_1HButtonBox.html" title="A container for arranging buttons horizontally." alt="" coords="1073,5,1204,31"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="975,49,1076,28,1078,33,977,55"/>
+<area shape="rect" id="Node000013" href="$classGtk_1_1VButtonBox.html" title="A container for arranging buttons vertically." alt="" coords="1073,55,1204,80"/>
+<area shape="poly" id="edge13_Node000011_Node000013" title=" " alt="" coords="976,65,1073,65,1073,70,976,70"/>
+<area shape="rect" id="Node000016" href="$classGtk_1_1FileChooserButton.html" title="A button to launch a file chooser dialog." alt="" coords="1053,104,1225,129"/>
+<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="959,152,1077,127,1078,132,960,157"/>
+<area shape="rect" id="Node000017" href="$classGtk_1_1InfoBar.html" title="This widget that can be used to show messages to the user without showing a dialog." alt="" coords="1089,153,1189,179"/>
+<area shape="poly" id="edge17_Node000015_Node000017" title=" " alt="" coords="960,163,1089,163,1089,169,960,169"/>
+<area shape="rect" id="Node000018" href="$classGtk_1_1Statusbar.html" title="Text status indicator This widget is used to display status information." alt="" coords="1081,203,1196,228"/>
+<area shape="poly" id="edge18_Node000015_Node000018" title=" " alt="" coords="960,175,1082,201,1080,206,959,181"/>
+<area shape="rect" id="Node000025" href="$classGtk_1_1ColorSelection.html" title="A widget used to select a color." alt="" coords="1065,375,1212,400"/>
+<area shape="poly" id="edge25_Node000024_Node000025" title=" " alt="" coords="958,447,991,436,1015,423,1039,410,1079,397,1080,403,1041,415,1017,428,993,440,959,452"/>
+<area shape="rect" id="Node000026" href="$classGtk_1_1FileChooserWidget.html" title="File chooser widget that can be embedded in other widgets." alt="" coords="1051,424,1226,449"/>
+<area shape="poly" id="edge26_Node000024_Node000026" title=" " alt="" coords="959,453,1051,443,1051,449,959,459"/>
+<area shape="rect" id="Node000027" href="$classGtk_1_1FontSelection.html" title="A widget for selecting fonts." alt="" coords="1068,473,1209,499"/>
+<area shape="poly" id="edge27_Node000024_Node000027" title=" " alt="" coords="959,465,1068,476,1067,482,959,470"/>
+<area shape="rect" id="Node000028" href="$classGtk_1_1RecentChooserWidget.html" title="RecentChooserWidget is a widget suitable for selecting recently used files." alt="" coords="1040,523,1237,548"/>
+<area shape="poly" id="edge28_Node000024_Node000028" title=" " alt="" coords="949,477,1041,509,1082,520,1081,525,1039,514,947,482"/>
+</map>

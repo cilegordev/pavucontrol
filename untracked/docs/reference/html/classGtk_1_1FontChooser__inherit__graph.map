@@ -1,0 +1,9 @@
+<map id="Gtk::FontChooser" name="Gtk::FontChooser">
+<area shape="rect" id="Node000001" title="An interface implemented by widgets displaying fonts." alt="" coords="127,79,262,104"/>
+<area shape="rect" id="Node000003" href="$classGtk_1_1FontChooserDialog.html" title="A dialog box for selecting fonts." alt="" coords="5,152,181,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,114,111,154,108,150,166,110"/>
+<area shape="rect" id="Node000004" href="$classGtk_1_1FontChooserWidget.html" title="A dialog box for selecting fonts." alt="" coords="206,152,386,177"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="224,110,281,150,278,154,221,114"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="137,5,252,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,44,197,79,192,79,192,44"/>
+</map>

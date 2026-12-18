@@ -1,0 +1,19 @@
+<map id="Gtk::GestureSingle" name="Gtk::GestureSingle">
+<area shape="rect" id="Node000001" title="Abstract base class for mouse/single&#45;touch gestures." alt="" coords="275,225,419,251"/>
+<area shape="rect" id="Node000005" href="$classGtk_1_1GestureDrag.html" title="Drag gesture." alt="" coords="5,299,140,324"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="291,257,118,301,116,296,289,252"/>
+<area shape="rect" id="Node000007" href="$classGtk_1_1GestureLongPress.html" title="&quot;Press and Hold&quot; gesture." alt="" coords="165,299,335,324"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="322,261,267,301,264,296,319,257"/>
+<area shape="rect" id="Node000008" href="$classGtk_1_1GestureMultiPress.html" title="Multipress gesture." alt="" coords="360,299,532,324"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="376,256,431,296,428,301,372,261"/>
+<area shape="rect" id="Node000009" href="$classGtk_1_1GestureSwipe.html" title="Swipe gesture." alt="" coords="556,299,699,324"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="406,251,583,296,581,301,405,257"/>
+<area shape="rect" id="Node000002" href="$classGtk_1_1Gesture.html" title="Abstract base class for gestures." alt="" coords="295,152,399,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="350,191,350,225,345,225,345,191"/>
+<area shape="rect" id="Node000003" href="$classGtk_1_1EventController.html" title="Self&#45;contained handler of series of events." alt="" coords="270,79,425,104"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="350,118,350,152,345,152,345,118"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="298,5,397,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="350,44,350,79,345,79,345,44"/>
+<area shape="rect" id="Node000006" href="$classGtk_1_1GesturePan.html" title="Pan gesture." alt="" coords="9,372,136,397"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="75,338,75,372,70,372,70,338"/>
+</map>

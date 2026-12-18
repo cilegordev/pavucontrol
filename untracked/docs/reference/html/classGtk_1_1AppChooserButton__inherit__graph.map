@@ -1,0 +1,30 @@
+<map id="Gtk::AppChooserButton" name="Gtk::AppChooserButton">
+<area shape="rect" id="Node000001" title="A button to launch an application chooser dialog." alt="" coords="347,445,522,471"/>
+<area shape="rect" id="Node000002" href="$classGtk_1_1ComboBox.html" title="A widget used to choose from a list of items." alt="" coords="323,372,447,397"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="403,407,429,444,424,447,399,410"/>
+<area shape="rect" id="Node000003" href="$classGtk_1_1Bin.html" title="A container with just one child." alt="" coords="237,299,312,324"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="305,329,369,370,366,374,303,334"/>
+<area shape="rect" id="Node000004" href="$classGtk_1_1Container.html" title="Abstract container class." alt="" coords="179,225,295,251"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="252,262,271,297,266,300,247,264"/>
+<area shape="rect" id="Node000005" href="$classGtk_1_1Widget.html" title="Abstract Widget (Base class for all widgets)" alt="" coords="161,152,260,177"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="222,189,236,224,231,226,217,191"/>
+<area shape="rect" id="Node000006" href="$classGtk_1_1Object.html" title="Gtk::Object is the base class for all widgets, and for a few non&#45;widget objects such as Gtk::Adjustme..." alt="" coords="7,79,102,104"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="93,107,186,149,184,154,91,112"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="5,5,104,31"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="57,44,57,79,52,79,52,44"/>
+<area shape="rect" id="Node000008" href="$classGtk_1_1Buildable.html" title="A base class for objects that can be built by Gtk::Builder." alt="" coords="127,79,241,104"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="196,116,209,151,204,153,191,118"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="407,5,521,31"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="407,37,230,81,229,76,405,31"/>
+<area shape="rect" id="Node000011" href="$classGtk_1_1CellLayout.html" title="An interface for packing cells." alt="" coords="315,152,437,177"/>
+<area shape="poly" id="edge11_Node000011_Node000009" title=" " alt="" coords="453,44,416,105,386,153,381,150,411,103,448,41"/>
+<area shape="rect" id="Node000012" href="$classGtk_1_1CellEditable.html" title="Interface for widgets which are used for editing cells." alt="" coords="397,225,528,251"/>
+<area shape="poly" id="edge13_Node000012_Node000009" title=" " alt="" coords="467,45,465,225,460,225,461,45"/>
+<area shape="rect" id="Node000013" href="$classGtk_1_1AppChooser.html" title="Interface implemented by widgets for choosing an application." alt="" coords="487,299,617,324"/>
+<area shape="poly" id="edge15_Node000013_Node000009" title=" " alt="" coords="477,42,510,122,543,225,554,298,549,299,537,226,505,124,472,44"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="265,79,401,104"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="303,113,232,154,229,149,301,108"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="380,191,387,371,382,372,374,192"/>
+<area shape="poly" id="edge12_Node000002_Node000012" title=" " alt="" coords="452,264,394,373,389,371,448,262"/>
+<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="536,337,446,447,442,443,532,333"/>
+</map>

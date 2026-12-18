@@ -1,0 +1,14 @@
+<map id="Gtk::RecentAction" name="Gtk::RecentAction">
+<area shape="rect" id="Node000001" title="A deprecated action of which represents a list of recently used files." alt="" coords="137,225,276,251"/>
+<area shape="rect" id="Node000002" href="$classGtk_1_1Action.html" title="A deprecated action which can be triggered by a menu or toolbar item." alt="" coords="86,152,181,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,185,197,223,193,227,153,189"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,79,104,104"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="79,111,122,150,119,154,76,115"/>
+<area shape="rect" id="Node000004" href="$classGtk_1_1Buildable.html" title="A base class for objects that can be built by Gtk::Builder." alt="" coords="128,79,243,104"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="171,117,144,153,140,150,167,114"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="175,5,289,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="219,44,195,80,191,77,215,41"/>
+<area shape="rect" id="Node000006" href="$classGtk_1_1RecentChooser.html" title="RecentChooser is an interface that can be implemented by widgets displaying the list of recently used..." alt="" coords="205,152,355,177"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="244,43,257,78,279,151,274,153,252,80,239,45"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="260,189,220,227,217,223,256,185"/>
+</map>

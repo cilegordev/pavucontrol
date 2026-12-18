@@ -1,0 +1,9 @@
+<map id="ValueBase_Boxed" name="ValueBase_Boxed">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,77,143,102"/>
+<area shape="rect" id="Node000002" href="$classGlib_1_1Value_3_01Glib_1_1RefPtr_3_01Gtk_1_1RecentInfo_01_4_01_4.html" title=" " alt="" coords="192,5,400,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,70,225,43,227,48,133,75"/>
+<area shape="rect" id="Node000003" href="$classGlib_1_1Value_3_01Glib_1_1RefPtr_3_01Gtk_1_1TargetList_01_4_01_4.html" title=" " alt="" coords="195,69,397,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,87,195,87,195,92,156,92"/>
+<area shape="rect" id="Node000004" href="$classGlib_1_1Value_3_1_1Cairo_1_1RefPtr_3_1_1Cairo_1_1Surface_01_4_01_4.html" title="Specialization of Glib::Value&lt;&gt; for Cairo::RefPtr&lt;Cairo::Surface&gt;." alt="" coords="191,133,401,173"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="133,103,227,131,225,136,132,109"/>
+</map>
