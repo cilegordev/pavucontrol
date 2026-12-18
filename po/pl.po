@@ -1,0 +1,841 @@
+# Polish translation for pavucontrol.
+# Copyright © 2008-2019 the pavucontrol authors.
+# This file is distributed under the same license as the pavucontrol package.
+# Piotr Drąg <piotrdrag@gmail.com>, 2008, 2009, 2015, 2016, 2018, 2019, 2020, 2021, 2022.
+msgid ""
+msgstr ""
+"Project-Id-Version: pavucontrol\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-05-24 17:04-0400\n"
+"PO-Revision-Date: 2022-05-18 16:22+0000\n"
+"Last-Translator: Piotr Drąg <piotrdrag@gmail.com>\n"
+"Language-Team: Polish <https://translate.fedoraproject.org/projects/"
+"pulseaudio/pavucontrol/pl/>\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 4.12.2\n"
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:7
+#: src/org.pulseaudio.pavucontrol.desktop.in:5 src/mainwindow.ui:5
+msgid "Volume Control"
+msgstr "Sterowanie głośnością"
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:8
+msgid "Adjust device and app volumes"
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:9
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:11
+msgid "The PulseAudio Developers"
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:14
+msgid ""
+"PulseAudio Volume Control (pavucontrol) is a volume control tool (“mixer”) "
+"for the PulseAudio sound server. In contrast to classic mixer tools, this "
+"one allows you to control both the volume of hardware devices and of each "
+"playback stream separately."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:21
+msgid "The “Playback” tab"
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:25
+msgid "The “Recording” tab"
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:29
+msgid "The “Output” tab"
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:33
+msgid "The “Input” tab"
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:37
+#, fuzzy
+msgid "The “Configuration” tab"
+msgstr "_Konfiguracja"
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:45
+msgid "Migrate from Gtk 3 to 4."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:46
+msgid "Embed UI resources in executable."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:47
+msgid "Rename \"Set as fallback\" to \"Default\" for better legibility."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:48
+msgid "Support 144 Hz monitors with level bars."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:49
+msgid ""
+"App icons will fallback to generic rather than missing image, and this will "
+"be more common with Gtk 4."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:51
+msgid "Lots of translation updates."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:52
+msgid "Drop autotools build in favour of meson."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:53
+msgid "Make libcanberra dependency optional."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:60
+msgid "Support for switching Bluetooth codecs (new in PulseAudio 15.0)."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:61
+msgid ""
+"Support for locking card profiles (new in PulseAudio 15.0). Locking a "
+"profile prevents PulseAudio from automatically switching away from that "
+"profile on plug/unplug events."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:62
+msgid ""
+"New translations: Asturian, Basque, Belarusian, Galician, Hebrew, Kazakh, "
+"Norwegian Bokmål, Sinhala, Slovenian"
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:63
+msgid ""
+"Updated translations: Catalan, Chinese (Simplified), Chinese (Traditional), "
+"Croatian, Danish, Dutch, Finnish, French, German, Hungarian, Italian, "
+"Japanese, Korean, Lithuanian, Norwegian Nynorsk, Polish, Portugese, "
+"Portugese (Brazil), Slovak, Spanish, Swedish, Turkish, Ukrainian."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:70
+msgid ""
+"There can now be only one pavucontrol window open at a time. Trying to start "
+"pavucontrol for a second time brings the first window to foreground."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:71
+msgid ""
+"Added a \"Show volume meters\" checkbox to the Configuration tab. Disabling "
+"the volume meters reduces CPU use."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:72
+msgid "Improve the use of space (remove useless margins and paddings)."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:73
+msgid "Use a more appropriate icon for the channel lock button."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:74
+msgid ""
+"Better channel label layout, prevents volume sliders from getting unaligned."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:75
+msgid ""
+"Maximum latency offset increased from 2 to 5 seconds to accommodate AirPlay "
+"devices that often have higher latency than 2 seconds (this is not that "
+"useful on newer PulseAudio versions, though, because the latency is reported "
+"much more accurately than before)."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:76
+msgid "New --version command line option."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:77
+msgid ""
+"New translations: Chinese (Taiwan), Croatian, Korean, Norwegian Nynorsk, "
+"Lithuanian, Valencian."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.metainfo.xml.in:78
+msgid ""
+"Updated translations: Finnish, French, German, Italian, Japanese, Polish, "
+"Swedish."
+msgstr ""
+
+#: src/org.pulseaudio.pavucontrol.desktop.in:4 src/pavucontrol.cc:877
+msgid "PulseAudio Volume Control"
+msgstr "Sterowanie głośnością PulseAudio"
+
+#: src/org.pulseaudio.pavucontrol.desktop.in:6
+msgid "Adjust the volume level"
+msgstr "Dostosowanie poziomu głośności"
+
+#: src/org.pulseaudio.pavucontrol.desktop.in:12
+msgid ""
+"pavucontrol;Microphone;Volume;Fade;Balance;Headset;Speakers;Headphones;Audio;"
+"Mixer;Output;Input;Devices;Playback;Recording;System Sounds;Sound Card;"
+"Settings;Preferences;"
+msgstr ""
+"pavucontrol;Mikrofon;Głośność;Oddalenie;Balans;Zestaw słuchawkowy;Headset;"
+"Głośniki;Słuchawki;Dźwięk;Audio;Mikser;Mixer;Wyjście;Wejście;Urządzenia;"
+"wyjściowe;wejściowe;Odtwarzanie;Nagrywanie;Dźwięki systemowe;Karta;dźwiękowa;"
+"Ustawienia;Preferencje;Mono;Stereo;Surround;Przestrzenny;Dookolny;PCM;S/PDIF;"
+"HDMI;DTS;Dolby;Digital;"
+
+#: src/mainwindow.ui:40
+msgid "<i>No application is currently playing audio.</i>"
+msgstr "<i>Żaden program obecnie nie odtwarza dźwięku.</i>"
+
+#: src/mainwindow.ui:66 src/mainwindow.ui:157
+msgid "<b>_Show:</b>"
+msgstr "<b>Wyświe_tlanie:</b>"
+
+#: src/mainwindow.ui:82 src/mainwindow.ui:173
+msgid "All Streams"
+msgstr "Wszystkie strumienie"
+
+#: src/mainwindow.ui:85 src/mainwindow.ui:176
+msgid "Applications"
+msgstr "Programy"
+
+#: src/mainwindow.ui:88 src/mainwindow.ui:179
+msgid "Virtual Streams"
+msgstr "Strumienie wirtualne"
+
+#: src/mainwindow.ui:107
+msgid "_Playback"
+msgstr "O_dtwarzanie"
+
+#: src/mainwindow.ui:131
+msgid "<i>No application is currently recording audio.</i>"
+msgstr "<i>Żaden program obecnie nie nagrywa dźwięku.</i>"
+
+#: src/mainwindow.ui:198
+msgid "_Recording"
+msgstr "_Nagrywanie"
+
+#: src/mainwindow.ui:222
+msgid "<i>No output devices available</i>"
+msgstr "<i>Brak dostępnych urządzeń wyjściowych</i>"
+
+#: src/mainwindow.ui:248
+msgid "<b>S_how:</b>"
+msgstr "<b>Wyświ_etlanie:</b>"
+
+#: src/mainwindow.ui:265
+msgid "All Output Devices"
+msgstr "Wszystkie urządzenia wyjściowe"
+
+#: src/mainwindow.ui:268
+msgid "Hardware Output Devices"
+msgstr "Sprzętowe urządzenia wyjściowe"
+
+#: src/mainwindow.ui:271
+msgid "Virtual Output Devices"
+msgstr "Wirtualne urządzenia wyjściowe"
+
+#: src/mainwindow.ui:290
+msgid "_Output Devices"
+msgstr "Urządzenia wyjści_owe"
+
+#: src/mainwindow.ui:314
+msgid "<i>No input devices available</i>"
+msgstr "<i>Brak dostępnych urządzeń wejściowych</i>"
+
+#: src/mainwindow.ui:340
+msgid "<b>Sho_w:</b>"
+msgstr "<b>_Wyświetlanie:</b>"
+
+#: src/mainwindow.ui:357
+msgid "All Input Devices"
+msgstr "Wszystkie urządzenia wejściowe"
+
+#: src/mainwindow.ui:360
+msgid "All Except Monitors"
+msgstr "Wszystko poza monitorami"
+
+#: src/mainwindow.ui:363
+msgid "Hardware Input Devices"
+msgstr "Sprzętowe urządzenia wejściowe"
+
+#: src/mainwindow.ui:366
+msgid "Virtual Input Devices"
+msgstr "Wirtualne urządzenia wejściowe"
+
+#: src/mainwindow.ui:369
+msgid "Monitors"
+msgstr "Monitory"
+
+#: src/mainwindow.ui:388
+msgid "_Input Devices"
+msgstr "Urządzen_ia wejściowe"
+
+#: src/mainwindow.ui:416
+msgid "<i>No cards available for configuration</i>"
+msgstr "<i>Brak kart dostępnych do konfiguracji</i>"
+
+#: src/mainwindow.ui:431
+msgid "Show volume meters"
+msgstr "Wyświetlanie mierników głośności"
+
+#: src/mainwindow.ui:448
+#, fuzzy
+msgid "_Configuration"
+msgstr "_Konfiguracja"
+
+#: src/cardwidget.ui:30
+msgid "Card Name"
+msgstr "Nazwa karty"
+
+#: src/cardwidget.ui:45
+msgid "Lock card to this profile"
+msgstr "Blokuje kartę do tego profilu"
+
+#: src/cardwidget.ui:66
+msgid "<b>Profile:</b>"
+msgstr "<b>Profil:</b>"
+
+#: src/cardwidget.ui:82
+msgid "<b>Codec:</b>"
+msgstr "<b>Kodek:</b>"
+
+#: src/channelwidget.ui:9
+msgid "<b>left-front</b>"
+msgstr "<b>lewy przedni</b>"
+
+#: src/channelwidget.ui:33
+msgid "<small>50%</small>"
+msgstr "<small>50%</small>"
+
+#: src/renamedialog.ui:16
+msgid "<b>Rename device to:</b>"
+msgstr "<b>Zmiana nazwy urządzenia na:</b>"
+
+#: src/renamedialog.ui:37
+msgid "_Cancel"
+msgstr "_Anuluj"
+
+#: src/renamedialog.ui:45
+#, fuzzy
+msgid "_Ok"
+msgstr "_OK"
+
+#: src/streamwidget.ui:34
+msgid "Stream Title"
+msgstr "Nazwa strumienia"
+
+#: src/streamwidget.ui:44
+msgid "direction"
+msgstr "kierunek"
+
+#: src/streamwidget.ui:64 src/devicewidget.ui:48
+msgid "Mute audio"
+msgstr "Wycisza dźwięk"
+
+#: src/streamwidget.ui:78 src/devicewidget.ui:62
+msgid "Lock channels together"
+msgstr "Łączy sterowanie kanałami"
+
+#: src/devicewidget.ui:33
+msgid "Device Title"
+msgstr "Nazwa urządzenia"
+
+#: src/devicewidget.ui:77
+#, fuzzy
+msgid "Set as default"
+msgstr "Ustawia jako zapasowe"
+
+#: src/devicewidget.ui:95
+msgid "<b>Port:</b>"
+msgstr "<b>Port:</b>"
+
+#: src/devicewidget.ui:136
+msgid "PCM"
+msgstr "PCM"
+
+#: src/devicewidget.ui:148
+msgid "AC-3"
+msgstr "AC-3"
+
+#: src/devicewidget.ui:158
+msgid "DTS"
+msgstr "DTS"
+
+#: src/devicewidget.ui:168
+msgid "E-AC-3"
+msgstr "E-AC-3"
+
+#: src/devicewidget.ui:178
+msgid "MPEG"
+msgstr "MPEG"
+
+#: src/devicewidget.ui:188
+msgid "AAC"
+msgstr "AAC"
+
+#: src/devicewidget.ui:198
+msgid "TrueHD"
+msgstr "TrueHD"
+
+#: src/devicewidget.ui:208
+msgid "DTS-HD"
+msgstr "DTS-HD"
+
+#: src/devicewidget.ui:224
+msgid "<b>Latency offset:</b>"
+msgstr "<b>Przesunięcie opóźnienia:</b>"
+
+#: src/devicewidget.ui:237
+msgid "ms"
+msgstr "ms"
+
+#: src/devicewidget.ui:247
+msgid "Advanced"
+msgstr "Zaawansowane"
+
+#: src/pavucontrol.cc:107
+#, c-format
+msgid "could not read JSON from list-codecs message response: %s"
+msgstr "nie można odczytać JSON z odpowiedzi komunikatu „list-codecs”: %s"
+
+#: src/pavucontrol.cc:116
+msgid "list-codecs message response is not a JSON array"
+msgstr "odpowiedź komunikatu „list-codecs” nie jest macierzą JSON"
+
+#: src/pavucontrol.cc:164
+msgid "list-codecs message response could not be parsed correctly"
+msgstr "nie można poprawnie przetworzyć odpowiedzi komunikatu „list-codecs”"
+
+#: src/pavucontrol.cc:184
+#, c-format
+msgid "could not read JSON from get-codec message response: %s"
+msgstr "nie można odczytać JSON z odpowiedzi komunikatu „get-codec”: %s"
+
+#: src/pavucontrol.cc:193
+msgid "get-codec message response is not a JSON value"
+msgstr "odpowiedź komunikatu „get-codec” nie jest wartością JSON"
+
+#: src/pavucontrol.cc:201
+msgid "could not get codec name from get-codec message response"
+msgstr "nie można uzyskać nazwy kodeku z odpowiedzi komunikatu „get-codec”"
+
+#: src/pavucontrol.cc:223
+#, c-format
+msgid "could not read JSON from get-profile-sticky message response: %s"
+msgstr ""
+"nie można odczytać JSON z odpowiedzi komunikatu „get-profile-sticky”: %s"
+
+#: src/pavucontrol.cc:232
+msgid "get-profile-sticky message response is not a JSON value"
+msgstr "odpowiedź komunikatu „get-profile-sticky” nie jest wartością JSON"
+
+#: src/pavucontrol.cc:252 src/cardwidget.cc:153 src/cardwidget.cc:181
+#, c-format
+msgid "pa_context_send_message_to_object() failed: %s"
+msgstr "pa_context_send_message_to_object() się nie powiodło: %s"
+
+#: src/pavucontrol.cc:270
+#, c-format
+msgid "could not read JSON from list-handlers message response: %s"
+msgstr "nie można odczytać JSON z odpowiedzi komunikatu „list-handlers”: %s"
+
+#: src/pavucontrol.cc:279
+msgid "list-handlers message response is not a JSON array"
+msgstr "odpowiedź komunikatu „list-handlers” nie jest macierzą JSON"
+
+#: src/pavucontrol.cc:327
+msgid "list-handlers message response could not be parsed correctly"
+msgstr "nie można poprawnie przetworzyć odpowiedzi komunikatu „list-handlers”"
+
+#: src/pavucontrol.cc:361
+msgid "Card callback failure"
+msgstr "Wywołanie zwrotne karty się nie powiodło"
+
+#: src/pavucontrol.cc:389
+msgid "Sink callback failure"
+msgstr "Wywołanie zwrotne odpływu się nie powiodło"
+
+#: src/pavucontrol.cc:413
+msgid "Source callback failure"
+msgstr "Wywołanie zwrotne źródła się nie powiodło"
+
+#: src/pavucontrol.cc:432
+msgid "Sink input callback failure"
+msgstr "Wywołanie zwrotne odpływu wejścia się nie powiodło"
+
+#: src/pavucontrol.cc:451
+msgid "Source output callback failure"
+msgstr "Wywołanie zwrotne odpływu wyjścia się nie powiodło"
+
+#: src/pavucontrol.cc:481
+msgid "Client callback failure"
+msgstr "Wywołanie zwrotne klienta się nie powiodło"
+
+#: src/pavucontrol.cc:497
+msgid "Server info callback failure"
+msgstr "Wywołanie zwrotne informacji serwera się nie powiodło"
+
+#: src/pavucontrol.cc:515 src/pavucontrol.cc:812
+#, c-format
+msgid "Failed to initialize stream_restore extension: %s"
+msgstr "Zainicjowanie rozszerzenia „stream_restore” się nie powiodło: %s"
+
+#: src/pavucontrol.cc:533
+msgid "pa_ext_stream_restore_read() failed"
+msgstr "pa_ext_stream_restore_read() się nie powiodło"
+
+#: src/pavucontrol.cc:551 src/pavucontrol.cc:826
+#, c-format
+msgid "Failed to initialize device restore extension: %s"
+msgstr ""
+"Zainicjowanie rozszerzenia przywracania urządzenia się nie powiodło: %s"
+
+#: src/pavucontrol.cc:572
+msgid "pa_ext_device_restore_read_sink_formats() failed"
+msgstr "pa_ext_device_restore_read_sink_formats() się nie powiodło"
+
+#: src/pavucontrol.cc:590 src/pavucontrol.cc:839
+#, c-format
+msgid "Failed to initialize device manager extension: %s"
+msgstr "Zainicjowanie rozszerzenia menedżera urządzeń się nie powiodło: %s"
+
+#: src/pavucontrol.cc:609
+msgid "pa_ext_device_manager_read() failed"
+msgstr "pa_ext_device_manager_read() się nie powiodło"
+
+#: src/pavucontrol.cc:626
+msgid "pa_context_get_sink_info_by_index() failed"
+msgstr "pa_context_get_sink_info_by_index() się nie powiodło"
+
+#: src/pavucontrol.cc:639
+msgid "pa_context_get_source_info_by_index() failed"
+msgstr "pa_context_get_source_info_by_index() się nie powiodło"
+
+#: src/pavucontrol.cc:652 src/pavucontrol.cc:665
+msgid "pa_context_get_sink_input_info() failed"
+msgstr "pa_context_get_sink_input_info() się nie powiodło"
+
+#: src/pavucontrol.cc:678
+msgid "pa_context_get_client_info() failed"
+msgstr "pa_context_get_client_info() się nie powiodło"
+
+#: src/pavucontrol.cc:688 src/pavucontrol.cc:753
+msgid "pa_context_get_server_info() failed"
+msgstr "pa_context_get_server_info() się nie powiodło"
+
+#: src/pavucontrol.cc:701
+msgid "pa_context_get_card_info_by_index() failed"
+msgstr "pa_context_get_card_info_by_index() się nie powiodło"
+
+#: src/pavucontrol.cc:744
+msgid "pa_context_subscribe() failed"
+msgstr "pa_context_subscribe() się nie powiodło"
+
+#: src/pavucontrol.cc:760
+msgid "pa_context_client_info_list() failed"
+msgstr "pa_context_client_info_list() się nie powiodło"
+
+#: src/pavucontrol.cc:767
+msgid "pa_context_get_card_info_list() failed"
+msgstr "pa_context_get_card_info_list() się nie powiodło"
+
+#: src/pavucontrol.cc:774
+msgid "pa_context_get_sink_info_list() failed"
+msgstr "pa_context_get_sink_info_list() się nie powiodło"
+
+#: src/pavucontrol.cc:781
+msgid "pa_context_get_source_info_list() failed"
+msgstr "pa_context_get_source_info_list() się nie powiodło"
+
+#: src/pavucontrol.cc:788
+msgid "pa_context_get_sink_input_info_list() failed"
+msgstr "pa_context_get_sink_input_info_list() się nie powiodło"
+
+#: src/pavucontrol.cc:795
+msgid "pa_context_get_source_output_info_list() failed"
+msgstr "pa_context_get_source_output_info_list() się nie powiodło"
+
+#: src/pavucontrol.cc:854 src/pavucontrol.cc:905
+msgid "Connection failed, attempting reconnect"
+msgstr "Połączenie się nie powiodło, próba ponownego połączenia"
+
+#: src/pavucontrol.cc:892
+msgid ""
+"Connection to PulseAudio failed. Automatic retry in 5s\n"
+"\n"
+"In this case this is likely because PULSE_SERVER in the Environment/X11 Root "
+"Window Properties\n"
+"or default-server in client.conf is misconfigured.\n"
+"This situation can also arise when PulseAudio crashed and left stale details "
+"in the X11 Root Window.\n"
+"If this is the case, then PulseAudio should autospawn again, or if this is "
+"not configured you should\n"
+"run start-pulseaudio-x11 manually."
+msgstr ""
+"Połączenie z usługą PulseAudio się nie powiodło. Automatyczne ponowienie "
+"nastąpi za 5 sekund\n"
+"\n"
+"W tym przypadku jest to najprawdopodobniej spowodowane błędną konfiguracją\n"
+"zmiennej PULSE_SERVER w środowisku/właściwościach głównego okna X11\n"
+"lub default-server w pliku client.conf.\n"
+"Może to być też spowodowane awarią usługi PulseAudio, która pozostawiła\n"
+"poprzednie informacje w głównym oknie X11.\n"
+"Jeśli tak się stało, to usługa PulseAudio powinna ponownie się uruchomić.\n"
+"Jeśli automatyczne uruchamianie nie jest skonfigurowane, to należy ręcznie\n"
+"wykonać polecenie start-pulseaudio-x11."
+
+#: src/cardwidget.cc:126
+msgid "pa_context_set_card_profile_by_index() failed"
+msgstr "pa_context_set_card_profile_by_index() się nie powiodło"
+
+#: src/channelwidget.cc:99
+#, c-format
+msgid "<small>%0.0f%% (%0.2f dB)</small>"
+msgstr "<small>%0.0f%% (%0.2f dB)</small>"
+
+#: src/channelwidget.cc:101
+#, c-format
+msgid "<small>%0.0f%% (-&#8734; dB)</small>"
+msgstr "<small>%0.0f%% (-&#8734; dB)</small>"
+
+#: src/channelwidget.cc:104
+#, c-format
+msgid "%0.0f%%"
+msgstr "%0.0f%%"
+
+#: src/channelwidget.cc:139
+msgid "<small>Silence</small>"
+msgstr "<small>Cisza</small>"
+
+#: src/channelwidget.cc:139
+msgid "<small>Min</small>"
+msgstr "<small>Minimum</small>"
+
+#: src/channelwidget.cc:141
+msgid "<small>100% (0 dB)</small>"
+msgstr "<small>100% (0 dB)</small>"
+
+#: src/channelwidget.cc:145
+msgid "<small><i>Base</i></small>"
+msgstr "<small><i>Podstawa</i></small>"
+
+#: src/devicewidget.cc:75
+msgid "Rename Device..."
+msgstr "Zmień nazwę urządzenia…"
+
+#: src/devicewidget.cc:179
+msgid "pa_context_set_port_latency_offset() failed"
+msgstr "pa_context_set_port_latency_offset() się nie powiodło"
+
+#: src/devicewidget.cc:257
+msgid "Sorry, but device renaming is not supported."
+msgstr "Zmiana nazwy urządzenia nie jest obsługiwana."
+
+#: src/devicewidget.cc:259
+msgid ""
+"You need to load module-device-manager in the PulseAudio server in order to "
+"rename devices"
+msgstr ""
+"Należy wczytać module-device-manager w serwerze PulseAudio, aby zmienić "
+"nazwę urządzenia"
+
+#: src/devicewidget.cc:294
+msgid "pa_ext_device_manager_write() failed"
+msgstr "pa_ext_device_manager_write() się nie powiodło"
+
+#: src/mainwindow.cc:171
+#, c-format
+msgid "Error reading config file %s: %s"
+msgstr "Błąd podczas odczytywania pliku konfiguracji %s: %s"
+
+#: src/mainwindow.cc:245
+msgid "Error saving preferences"
+msgstr "Błąd podczas zapisywania preferencji"
+
+#: src/mainwindow.cc:253
+#, c-format
+msgid "Error writing config file %s"
+msgstr "Błąd podczas zapisywania pliku konfiguracji %s"
+
+#: src/mainwindow.cc:314
+msgid " (plugged in)"
+msgstr " (podłączone)"
+
+#: src/mainwindow.cc:318 src/mainwindow.cc:426
+msgid " (unavailable)"
+msgstr " (niedostępne)"
+
+#: src/mainwindow.cc:320 src/mainwindow.cc:423
+msgid " (unplugged)"
+msgstr " (odłączone)"
+
+#: src/mainwindow.cc:625
+msgid "Failed to read data from stream"
+msgstr "Odczytanie danych ze strumienia się nie powiodło"
+
+#: src/mainwindow.cc:669
+msgid "Peak detect"
+msgstr "Wykrywanie szczytów"
+
+#: src/mainwindow.cc:670
+msgid "Failed to create monitoring stream"
+msgstr "Utworzenie strumienia monitorowania się nie powiodło"
+
+#: src/mainwindow.cc:685
+msgid "Failed to connect monitoring stream"
+msgstr "Połączenie ze strumienia monitorowania się nie powiodło"
+
+#: src/mainwindow.cc:819
+msgid ""
+"Ignoring sink-input due to it being designated as an event and thus handled "
+"by the Event widget"
+msgstr ""
+"Ignorowanie sink-input, ponieważ jest ono oznaczone jako zdarzenie, więc "
+"jest obsługiwane przez widżet „Zdarzenia”"
+
+#: src/mainwindow.cc:994
+msgid "System Sounds"
+msgstr "Dźwięki systemowe"
+
+#: src/mainwindow.cc:1340
+msgid "Establishing connection to PulseAudio. Please wait..."
+msgstr "Nawiązywanie połączenia z usługą PulseAudio. Proszę czekać…"
+
+#: src/rolewidget.cc:68
+msgid "pa_ext_stream_restore_write() failed"
+msgstr "pa_ext_stream_restore_write() się nie powiodło"
+
+#: src/sinkinputwidget.cc:35
+msgid "on"
+msgstr "na"
+
+#: src/sinkinputwidget.cc:38
+msgid "Terminate Playback"
+msgstr "Zakończ odtwarzanie"
+
+#: src/sinkinputwidget.cc:78
+msgid "Unknown output"
+msgstr "Nieznane wyjście"
+
+#: src/sinkinputwidget.cc:87
+msgid "pa_context_set_sink_input_volume() failed"
+msgstr "pa_context_set_sink_input_volume() się nie powiodło"
+
+#: src/sinkinputwidget.cc:102
+msgid "pa_context_set_sink_input_mute() failed"
+msgstr "pa_context_set_sink_input_mute() się nie powiodło"
+
+#: src/sinkinputwidget.cc:112
+msgid "pa_context_kill_sink_input() failed"
+msgstr "pa_context_kill_sink_input() się nie powiodło"
+
+#: src/sinkwidget.cc:119
+msgid "pa_context_set_sink_volume_by_index() failed"
+msgstr "pa_context_set_sink_volume_by_index() się nie powiodło"
+
+#: src/sinkwidget.cc:137
+msgid "Volume Control Feedback Sound"
+msgstr "Dźwięk kontrolny sterowania głośnością"
+
+#: src/sinkwidget.cc:155
+msgid "pa_context_set_sink_mute_by_index() failed"
+msgstr "pa_context_set_sink_mute_by_index() się nie powiodło"
+
+#: src/sinkwidget.cc:169
+msgid "pa_context_set_default_sink() failed"
+msgstr "pa_context_set_default_sink() się nie powiodło"
+
+#: src/sinkwidget.cc:189
+msgid "pa_context_set_sink_port_by_index() failed"
+msgstr "pa_context_set_sink_port_by_index() się nie powiodło"
+
+#: src/sinkwidget.cc:231
+msgid "pa_ext_device_restore_save_sink_formats() failed"
+msgstr "pa_ext_device_restore_save_sink_formats() się nie powiodło"
+
+#: src/sourceoutputwidget.cc:35
+msgid "from"
+msgstr "z"
+
+#: src/sourceoutputwidget.cc:38
+msgid "Terminate Recording"
+msgstr "Zakończ nagrywanie"
+
+#: src/sourceoutputwidget.cc:83
+msgid "Unknown input"
+msgstr "Nieznane wejście"
+
+#: src/sourceoutputwidget.cc:93
+msgid "pa_context_set_source_output_volume() failed"
+msgstr "pa_context_set_source_output_volume() się nie powiodło"
+
+#: src/sourceoutputwidget.cc:108
+msgid "pa_context_set_source_output_mute() failed"
+msgstr "pa_context_set_source_output_mute() się nie powiodło"
+
+#: src/sourceoutputwidget.cc:119
+msgid "pa_context_kill_source_output() failed"
+msgstr "pa_context_kill_source_output() się nie powiodło"
+
+#: src/sourcewidget.cc:46
+msgid "pa_context_set_source_volume_by_index() failed"
+msgstr "pa_context_set_source_volume_by_index() się nie powiodło"
+
+#: src/sourcewidget.cc:61
+msgid "pa_context_set_source_mute_by_index() failed"
+msgstr "pa_context_set_source_mute_by_index() się nie powiodło"
+
+#: src/sourcewidget.cc:75
+msgid "pa_context_set_default_source() failed"
+msgstr "pa_context_set_default_source() się nie powiodło"
+
+#: src/sourcewidget.cc:97
+msgid "pa_context_set_source_port_by_index() failed"
+msgstr "pa_context_set_source_port_by_index() się nie powiodło"
+
+#: src/pavuapplication.cc:158
+msgid "Select a specific tab on load."
+msgstr "Wczytuje podaną kartę."
+
+#: src/pavuapplication.cc:159
+msgid "number"
+msgstr "numer"
+
+#: src/pavuapplication.cc:164
+msgid "Retry forever if pa quits (every 5 seconds)."
+msgstr ""
+"Ponawia w nieskończoność, jeśli PulseAudio zakończy działanie (co 5 sekund)."
+
+#: src/pavuapplication.cc:169
+msgid "Maximize the window."
+msgstr "Maksymalizuje okno."
+
+#: src/pavuapplication.cc:174
+msgid "Show version."
+msgstr "Wyświetla wersję."
+
+#~ msgid "multimedia-volume-control"
+#~ msgstr "multimedia-volume-control"
+
+#~ msgid "window2"
+#~ msgstr "okno 2"
+
+#~ msgid "window1"
+#~ msgstr "okno 1"
+
+#~ msgid "Terminate"
+#~ msgstr "Zakończ"
+
+#~ msgid "AC3"
+#~ msgstr "AC3"
+
+#~ msgid "EAC3"
+#~ msgstr "EAC3"
