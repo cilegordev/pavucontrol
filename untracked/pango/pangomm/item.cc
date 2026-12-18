@@ -184,10 +184,12 @@ namespace Pango
 {
 
 
+#if PANGO_VERSION_CHECK(1, 54, 0)
 int Item::get_char_offset() const
 {
   return pango_item_get_char_offset(const_cast<PangoItem*>(gobj()));
 }
+#endif
 
 Item Item::split(int split_index, int split_offset)
 {

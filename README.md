@@ -130,3 +130,22 @@ or
 ```
   $ make dist
 ```
+
+## Port to cairomm-1.0 (>= 1.12.0) - EXPERIMENTAL
+
+This tree uses glibmm-2.68 (libsigc++-3.0), while cairomm-1.0 uses
+libsigc++-2.0. Both libsigc++ libraries export symbols with the same names. Rules:
+
+1. Include the glibmm/pangomm headers BEFORE the cairomm headers.
+2. When linking, libsigc-3.0 must appear before libsigc-2.0 (use
+   `pkg-config --libs pangomm-2.48`, and do not put cairomm in front of it).
+   The reverse order causes segfaults in glibmm signals.
+3. Do not use cairomm APIs that take a sigc::slot (write_to_png_stream,
+   create_for_stream).
+
+For production, use pangomm 2.46.x (pangomm-1.4, glibmm-2.4).
+
+The pango requirement has been lowered to >= 1.50.0. On older pango versions,
+FontMap::reload_font() (requires 1.52) and Item::get_char_offset() (requires 1.54)
+are not available. Build with -Dmaintainer-mode=false: regenerating from the .hg
+files will remove these version guards.
