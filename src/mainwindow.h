@@ -125,8 +125,8 @@ public:
 #endif
 
 protected:
-    virtual void on_realize();
-    virtual bool on_key_press_event(guint keyval, guint keycode, Gdk::ModifierType state);
+    void on_realize() override;
+    bool on_key_press_event(GdkEventKey* event) override;
 
 private:
     gboolean m_connected;

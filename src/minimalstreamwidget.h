@@ -26,7 +26,10 @@
 
 #define PEAKS_RATE 144
 
-class MinimalStreamWidget : public Gtk::Box {
+/* The root widget is a Gtk::EventBox (not a Gtk::Box) because a GtkBox has no
+ * GdkWindow in GTK 3 and therefore never receives button events, which are
+ * needed for the right-click context menus. */
+class MinimalStreamWidget : public Gtk::EventBox {
 public:
     MinimalStreamWidget(BaseObjectType* cobject);
     virtual ~MinimalStreamWidget();

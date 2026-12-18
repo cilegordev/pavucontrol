@@ -77,4 +77,13 @@ std::string card_message_handler_path(const std::string& name);
 std::string card_bluez_message_handler_path(const std::string& name);
 #endif
 
+/* GTK 3 sizes a combo box to its widest item. Ellipsize the text so long
+ * profile/port/device names can't force the window wider than the screen. */
+template <class T>
+inline void set_combo_ellipsize(T* combo) {
+    Gtk::CellRendererText* cell = dynamic_cast<Gtk::CellRendererText*>(combo->get_first_cell());
+    if (cell)
+        cell->property_ellipsize() = Pango::EllipsizeMode::END;
+}
+
 #endif

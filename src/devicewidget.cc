@@ -37,49 +37,36 @@ DeviceWidget::DeviceWidget(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Buil
     mDigital(false) {
 
     /* MinimalStreamWidget member variables. */
-    channelsVBox = x->get_widget<Gtk::Box>("deviceChannelsVBox");
-    nameLabel = x->get_widget<Gtk::Label>("deviceNameLabel");
-    boldNameLabel = x->get_widget<Gtk::Label>("deviceBoldNameLabel");
-    iconImage= x->get_widget<Gtk::Image>("deviceIconImage");
+    x->get_widget("deviceChannelsVBox", channelsVBox);
+    x->get_widget("deviceNameLabel", nameLabel);
+    x->get_widget("deviceBoldNameLabel", boldNameLabel);
+    x->get_widget("deviceIconImage", iconImage);
 
-    lockToggleButton = x->get_widget<Gtk::ToggleButton>("deviceLockToggleButton");
-    muteToggleButton = x->get_widget<Gtk::ToggleButton>("deviceMuteToggleButton");
-    defaultToggleButton= x->get_widget<Gtk::ToggleButton>("defaultToggleButton");
-    portSelect = x->get_widget<Gtk::Box>("portSelect");
-    portList = x->get_widget<Gtk::ComboBox>("portList");
-    advancedOptions = x->get_widget<Gtk::Expander>("advancedOptions");
-    offsetSelect = x->get_widget<Gtk::Box>("offsetSelect");
-    offsetButton = x->get_widget<Gtk::SpinButton>("offsetButton");
+    x->get_widget("deviceLockToggleButton", lockToggleButton);
+    x->get_widget("deviceMuteToggleButton", muteToggleButton);
+    x->get_widget("defaultToggleButton", defaultToggleButton);
+    x->get_widget("portSelect", portSelect);
+    x->get_widget("portList", portList);
+    x->get_widget("advancedOptions", advancedOptions);
+    x->get_widget("offsetSelect", offsetSelect);
+    x->get_widget("offsetButton", offsetButton);
 
     muteToggleButton->signal_clicked().connect(sigc::mem_fun(*this, &DeviceWidget::onMuteToggleButton));
     lockToggleButton->signal_clicked().connect(sigc::mem_fun(*this, &DeviceWidget::onLockToggleButton));
     defaultToggleButton->signal_clicked().connect(sigc::mem_fun(*this, &DeviceWidget::onDefaultToggleButton));
 
-    auto gesture = Gtk::GestureClick::create();
-    gesture->set_button(3);
-    gesture->set_exclusive(true);
-    gesture->signal_pressed().connect(sigc::mem_fun(*this, &DeviceWidget::onContextTriggerEvent));
-    this->add_controller(gesture);
+    signal_button_press_event().connect(sigc::mem_fun(*this, &DeviceWidget::onContextTriggerEvent), true);
 
-    const std::string actionName = "rename", groupName="devicewidget";
-    auto action = Gio::SimpleAction::create(actionName);
-    action->set_enabled(true);
-    action->signal_activate().connect(sigc::mem_fun(*this, &DeviceWidget::openRenamePopup));
-
-    auto group = Gio::SimpleActionGroup::create();
-    group->add_action(action);
-
-    insert_action_group(groupName, group);
-
-    auto menuModel = Gio::Menu::create();
-    menuModel->append(_("Rename Device..."), groupName + "." + actionName);
-    contextMenu.set_menu_model(menuModel);
-    contextMenu.set_parent(*this);
-
+    renameMenuItem.set_label(_("Rename Device..."));
+    renameMenuItem.signal_activate().connect(sigc::mem_fun(*this, &DeviceWidget::openRenamePopup));
+    contextMenu.append(renameMenuItem);
+    contextMenu.attach_to_widget(*this);
+    contextMenu.show_all();
 
     treeModel = Gtk::ListStore::create(portModel);
     portList->set_model(treeModel);
     portList->pack_start(portModel.desc);
+    set_combo_ellipsize(portList);
 
     portList->signal_changed().connect(sigc::mem_fun(*this, &DeviceWidget::onPortChange));
     offsetButton->signal_value_changed().connect(sigc::mem_fun(*this, &DeviceWidget::onOffsetChange));
@@ -104,7 +91,7 @@ void DeviceWidget::setChannelMap(const pa_channel_map &m, bool can_decibel) {
 
     for (int i = 0; i < m.channels; i++) {
         ChannelWidget *cw = channelWidgets[i];
-        channelsVBox->prepend(*cw);
+        channelsVBox->pack_start(*cw, Gtk::PACK_SHRINK);
         cw->unreference();
     }
 
@@ -242,61 +229,57 @@ void DeviceWidget::prepareMenu() {
 }
 
 
-void DeviceWidget::onContextTriggerEvent(gint n_press, gdouble x, gdouble y) {
-    if (n_press == 1) {
-        contextMenu.set_pointing_to(Gdk::Rectangle {(int) x, (int) y, 0 , 0});
-        contextMenu.popup();
+bool DeviceWidget::onContextTriggerEvent(GdkEventButton* event) {
+    if (event->type == GDK_BUTTON_PRESS && event->button == 3) {
+        contextMenu.popup_at_pointer((GdkEvent*) event);
+        return true;
     }
+    return false;
 }
 
-void DeviceWidget::openRenamePopup(const Glib::VariantBase& parameter) {
+void DeviceWidget::openRenamePopup() {
     if (updating)
         return;
 
     if (!mpMainWindow->canRenameDevices) {
-        auto dialog = Gtk::AlertDialog::create(_("Sorry, but device renaming is not supported."));
-        dialog->set_modal(true);
-        dialog->set_detail(_("You need to load module-device-manager in the PulseAudio server in order to rename devices"));
-        dialog->show(*mpMainWindow);
+        Gtk::MessageDialog dialog(*mpMainWindow, _("Sorry, but device renaming is not supported."),
+                                  false, Gtk::MESSAGE_ERROR, Gtk::BUTTONS_OK, true);
+        dialog.set_secondary_text(_("You need to load module-device-manager in the PulseAudio server in order to rename devices"));
+        dialog.run();
         return;
     }
 
-    Glib::RefPtr<Gtk::Builder> x = Gtk::Builder::create_from_resource("/org/pulseaudio/pavucontrol/ui/renamedialog.ui", "renameDialog");
-    gchar *key = g_markup_printf_escaped("%s:%s", mDeviceType.c_str(), name.c_str());
-    RenameWindow* renameDialog = Gtk::Builder::get_widget_derived<RenameWindow>(x, "renameDialog", description.c_str(), key);
+    Glib::RefPtr<Gtk::Builder> x = Gtk::Builder::create_from_resource("/org/pulseaudio/pavucontrol/ui/renamedialog.ui");
+
+    Gtk::Dialog* renameDialog = nullptr;
+    Gtk::Entry* renameText = nullptr;
+    x->get_widget("renameDialog", renameDialog);
+    x->get_widget("renameText", renameText);
+    if (!renameDialog || !renameText)
+        return;
+
     renameDialog->set_transient_for(*mpMainWindow);
+    renameDialog->set_default_response(Gtk::RESPONSE_OK);
+    renameText->set_text(description);
 
-    renameDialog->present();
-}
+    int response = renameDialog->run();
 
-RenameWindow::RenameWindow(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Builder>& x, const gchar* name, const gchar* key) :
-    Gtk::ApplicationWindow(cobject),
-    deviceKey(key) {
+    if (response == Gtk::RESPONSE_OK) {
+        pa_operation* o;
+        gchar *key = g_markup_printf_escaped("%s:%s", mDeviceType.c_str(), name.c_str());
+        Glib::ustring newName = renameText->get_text();
 
-    renameText = x->get_widget<Gtk::Entry>("renameText");
-    renameText->set_text(name);
+        if (!(o = pa_ext_device_manager_set_device_description(get_context(), key, newName.c_str(), NULL, NULL)))
+            show_error(this, _("pa_ext_device_manager_write() failed"));
+        else
+            pa_operation_unref(o);
 
-    Gtk::Button* renameButton = x->get_widget<Gtk::Button>("renameButton");
-    set_default_widget(*renameButton);
-
-    auto renameAction = Gio::SimpleAction::create("rename");
-    renameAction->set_enabled(true);
-    renameAction->signal_activate().connect(sigc::mem_fun(*this, &RenameWindow::doRename));
-
-    add_action(renameAction);
-}
-
-void RenameWindow::doRename(const Glib::VariantBase& parameter) {
-    pa_operation* o;
-    auto name = renameText->get_text();
-
-    if (!(o = pa_ext_device_manager_set_device_description(get_context(), deviceKey, name.c_str(), NULL, NULL))) {
-        show_error(this, _("pa_ext_device_manager_write() failed"));
-        return;
+        g_free(key);
     }
-    pa_operation_unref(o);
-    g_free((char*)deviceKey);
-    delete this;
+
+    /* Top-level windows created by Gtk::Builder are not owned by the builder
+     * and must be deleted by hand. */
+    delete renameDialog;
 }
 
 void DeviceWidget::updateAdvancedOptionsVisibility() {

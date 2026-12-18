@@ -8,7 +8,7 @@ with_lynx = get_option('lynx')
 
 cpp = meson.get_compiler('cpp')
 
-gtkmm_dep = dependency('gtkmm-4.0', version : '>= 4.0', required : true)
+gtkmm_dep = dependency('gtkmm-3.0', version : '>= 3.24.10', required : true)
 sigcpp_dep = dependency('sigc++-3.0', required : true)
 canberragtk_dep = dependency('libcanberra', version : '>= 0.16', required : false)
 

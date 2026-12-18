@@ -53,20 +53,21 @@ public:
 
     virtual void onMuteToggleButton();
     virtual void onLockToggleButton();
-    virtual void onContextTriggerEvent(gint n_press, gdouble x, gdouble y);
+    virtual bool onContextTriggerEvent(GdkEventButton* event);
 
     sigc::connection timeoutConnection;
 
     bool timeoutEvent();
 
     virtual void executeVolumeUpdate();
-    virtual void onKill(const Glib::VariantBase& parameter);
+    virtual void onKill();
     virtual void onDeviceComboBoxChanged();
 
 protected:
     MainWindow* mpMainWindow;
 
-    Gtk::PopoverMenu contextMenu;
+    Gtk::Menu contextMenu;
+    Gtk::MenuItem killMenuItem;
     void addKillMenu(const char* killLabel);
 };
 

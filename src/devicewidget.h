@@ -55,7 +55,7 @@ public:
     virtual void onLockToggleButton();
     virtual void onDefaultToggleButton();
     virtual void setDefault(bool isDefault);
-    virtual void onContextTriggerEvent(gint n_press, gdouble x, gdouble y);
+    virtual bool onContextTriggerEvent(GdkEventButton* event);
     virtual void setLatencyOffset(int64_t offset);
     void onOffsetChange();
 
@@ -71,7 +71,7 @@ public:
 
     void prepareMenu();
 
-    void openRenamePopup(const Glib::VariantBase& parameter);
+    void openRenamePopup();
 
 protected:
     MainWindow *mpMainWindow;
@@ -83,7 +83,8 @@ protected:
 
     virtual void onPortChange() = 0;
 
-    Gtk::PopoverMenu contextMenu;
+    Gtk::Menu contextMenu;
+    Gtk::MenuItem renameMenuItem;
 
     /* Tree model columns */
     class ModelColumns : public Gtk::TreeModel::ColumnRecord
@@ -111,15 +112,6 @@ protected:
 
 private:
     Glib::ustring mDeviceType;
-};
-
-class RenameWindow : public Gtk::ApplicationWindow {
-public:
-    RenameWindow(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Builder>& x, const gchar* name, const gchar* key);
-    Gtk::Entry* renameText;
-    const gchar* deviceKey;
-private:
-    void doRename(const Glib::VariantBase& parameter);
 };
 
 #endif

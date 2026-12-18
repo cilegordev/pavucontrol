@@ -80,23 +80,23 @@ MainWindow::MainWindow(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Builder>
     ca_context_create(&canberraContext);
     ca_context_set_driver(canberraContext, "pulse");
 #endif
-    cardsVBox = x->get_widget<Gtk::Box>("cardsVBox");
-    streamsVBox = x->get_widget<Gtk::Box>("streamsVBox");
-    recsVBox = x->get_widget<Gtk::Box>("recsVBox");
-    sinksVBox = x->get_widget<Gtk::Box>("sinksVBox");
-    sourcesVBox = x->get_widget<Gtk::Box>("sourcesVBox");
-    noCardsLabel = x->get_widget<Gtk::Label>("noCardsLabel");
-    noStreamsLabel = x->get_widget<Gtk::Label>("noStreamsLabel");
-    noRecsLabel = x->get_widget<Gtk::Label>("noRecsLabel");
-    noSinksLabel = x->get_widget<Gtk::Label>("noSinksLabel");
-    noSourcesLabel = x->get_widget<Gtk::Label>("noSourcesLabel");
-    connectingLabel = x->get_widget<Gtk::Label>("connectingLabel");
-    sinkInputTypeComboBox = x->get_widget<Gtk::ComboBox>("sinkInputTypeComboBox");
-    sourceOutputTypeComboBox = x->get_widget<Gtk::ComboBox>("sourceOutputTypeComboBox");
-    sinkTypeComboBox = x->get_widget<Gtk::ComboBox>("sinkTypeComboBox");
-    sourceTypeComboBox = x->get_widget<Gtk::ComboBox>("sourceTypeComboBox");
-    notebook = x->get_widget<Gtk::Notebook>("notebook");
-    showVolumeMetersCheckButton = x->get_widget<Gtk::CheckButton>("showVolumeMetersCheckButton");
+    x->get_widget("cardsVBox", cardsVBox);
+    x->get_widget("streamsVBox", streamsVBox);
+    x->get_widget("recsVBox", recsVBox);
+    x->get_widget("sinksVBox", sinksVBox);
+    x->get_widget("sourcesVBox", sourcesVBox);
+    x->get_widget("noCardsLabel", noCardsLabel);
+    x->get_widget("noStreamsLabel", noStreamsLabel);
+    x->get_widget("noRecsLabel", noRecsLabel);
+    x->get_widget("noSinksLabel", noSinksLabel);
+    x->get_widget("noSourcesLabel", noSourcesLabel);
+    x->get_widget("connectingLabel", connectingLabel);
+    x->get_widget("sinkInputTypeComboBox", sinkInputTypeComboBox);
+    x->get_widget("sourceOutputTypeComboBox", sourceOutputTypeComboBox);
+    x->get_widget("sinkTypeComboBox", sinkTypeComboBox);
+    x->get_widget("sourceTypeComboBox", sourceTypeComboBox);
+    x->get_widget("notebook", notebook);
+    x->get_widget("showVolumeMetersCheckButton", showVolumeMetersCheckButton);
 
     sinkInputTypeComboBox->set_active((int) showSinkInputType);
     sourceOutputTypeComboBox->set_active((int) showSourceOutputType);
@@ -108,10 +108,6 @@ MainWindow::MainWindow(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Builder>
     sinkTypeComboBox->signal_changed().connect(sigc::mem_fun(*this, &MainWindow::onSinkTypeComboBoxChanged));
     sourceTypeComboBox->signal_changed().connect(sigc::mem_fun(*this, &MainWindow::onSourceTypeComboBoxChanged));
     showVolumeMetersCheckButton->signal_toggled().connect(sigc::mem_fun(*this, &MainWindow::onShowVolumeMetersCheckButtonToggled));
-
-    auto event_controller_key = Gtk::EventControllerKey::create();
-    event_controller_key->signal_key_pressed().connect(sigc::mem_fun(*this, &MainWindow::on_key_press_event), false);
-    this->add_controller(event_controller_key);
 
     GKeyFile* config = g_key_file_new();
     g_assert(config);
@@ -181,8 +177,8 @@ MainWindow::MainWindow(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Builder>
 
 MainWindow* MainWindow::create(bool maximize) {
     MainWindow* w;
-    Glib::RefPtr<Gtk::Builder> x = Gtk::Builder::create_from_resource("/org/pulseaudio/pavucontrol/ui/mainwindow.ui", "mainWindow");
-    w = Gtk::Builder::get_widget_derived<MainWindow>(x, "mainWindow");
+    Glib::RefPtr<Gtk::Builder> x = Gtk::Builder::create_from_resource("/org/pulseaudio/pavucontrol/ui/mainwindow.ui");
+    x->get_widget_derived("mainWindow", w);
     w->get_style_context()->add_class("pavucontrol-window");
     if (w && maximize)
         w->maximize();
@@ -192,12 +188,13 @@ MainWindow* MainWindow::create(bool maximize) {
 void MainWindow::on_realize() {
     Gtk::Window::on_realize();
 
-    set_cursor(Gdk::Cursor::create("wait"));
+    get_window()->set_cursor(Gdk::Cursor::create(get_display(), Gdk::WATCH));
 }
 
-bool MainWindow::on_key_press_event(guint keyval, guint keycode, Gdk::ModifierType state) {
+bool MainWindow::on_key_press_event(GdkEventKey* event) {
 
-    if ((state & Gdk::ModifierType::CONTROL_MASK) == Gdk::ModifierType::CONTROL_MASK) {
+    if ((event->state & GDK_CONTROL_MASK) == GDK_CONTROL_MASK) {
+        guint keyval = event->keyval;
         switch (keyval) {
             case GDK_KEY_KP_1:
             case GDK_KEY_KP_2:
@@ -221,7 +218,7 @@ bool MainWindow::on_key_press_event(guint keyval, guint keycode, Gdk::ModifierTy
                 return true;
         }
     }
-    return false;
+    return Gtk::Window::on_key_press_event(event);
 }
 
 MainWindow::~MainWindow() {
@@ -229,7 +226,7 @@ MainWindow::~MainWindow() {
     g_assert(config);
 
     int width, height;
-    get_default_size(width, height);
+    get_size(width, height);
     g_key_file_set_integer(config, "window", "width", width);
     g_key_file_set_integer(config, "window", "height", height);
     g_key_file_set_integer(config, "window", "sinkInputType", sinkInputTypeComboBox->get_active_row_number());
@@ -272,10 +269,14 @@ finish:
 #endif
 }
 
+/* Size of the stream/device/card icons. The GTK 4 version used the default
+ * "normal" size (16px). */
+#define PAVU_ICON_SIZE Gtk::ICON_SIZE_SMALL_TOOLBAR
+
 static void set_icon_name_default(Gtk::Image *i, const char *name, const char *fallback) {
-    /* We emulate the behavior of the GTK_ICON_LOOKUP_GENERIC_FALLBACK flag from Gtk3 */
+    /* Fall back to more generic icon names (foo-bar-baz -> foo-bar -> foo) */
     Glib::RefPtr<Gtk::IconTheme> theme;
-    theme = Gtk::IconTheme::get_for_display(Gdk::Display::get_default());
+    theme = Gtk::IconTheme::get_default();
     std::string iconName(name ? name : fallback);
 
     while (!theme->has_icon(iconName.c_str())) {
@@ -293,7 +294,7 @@ static void set_icon_name_default(Gtk::Image *i, const char *name, const char *f
         iconName = iconName.substr(0, lastDashIndex);
     }
 
-    i->set_from_icon_name(iconName.c_str());
+    i->set_from_icon_name(iconName.c_str(), PAVU_ICON_SIZE);
 }
 
 static void updatePorts(DeviceWidget *w, std::map<Glib::ustring, PortInfo> &ports) {
@@ -357,7 +358,7 @@ void MainWindow::updateCard(const pa_card_info &info) {
         w = cardWidgets[info.index];
     else {
         cardWidgets[info.index] = w = CardWidget::create();
-        cardsVBox->append(*w);
+        cardsVBox->pack_start(*w, Gtk::PACK_SHRINK);
         w->unreference();
         w->index = info.index;
         is_new = true;
@@ -548,7 +549,7 @@ bool MainWindow::updateSink(const pa_sink_info &info) {
     else {
         sinkWidgets[info.index] = w = SinkWidget::create(this);
         w->setChannelMap(info.channel_map, !!(info.flags & PA_SINK_DECIBEL_VOLUME));
-        sinksVBox->append(*w);
+        sinksVBox->pack_start(*w, Gtk::PACK_SHRINK);
         w->unreference();
         w->index = info.index;
         w->monitor_index = info.monitor_source;
@@ -714,7 +715,7 @@ void MainWindow::updateSource(const pa_source_info &info) {
     else {
         sourceWidgets[info.index] = w = SourceWidget::create(this);
         w->setChannelMap(info.channel_map, !!(info.flags & PA_SOURCE_DECIBEL_VOLUME));
-        sourcesVBox->append(*w);
+        sourcesVBox->pack_start(*w, Gtk::PACK_SHRINK);
         w->unreference();
         w->index = info.index;
         is_new = true;
@@ -829,7 +830,7 @@ void MainWindow::updateSinkInput(const pa_sink_input_info &info) {
     } else {
         sinkInputWidgets[info.index] = w = SinkInputWidget::create(this);
         w->setChannelMap(info.channel_map, true);
-        streamsVBox->append(*w);
+        streamsVBox->pack_start(*w, Gtk::PACK_SHRINK);
         w->unreference();
         w->index = info.index;
         w->clientIndex = info.client;
@@ -888,7 +889,7 @@ void MainWindow::updateSourceOutput(const pa_source_output_info &info) {
 #if HAVE_SOURCE_OUTPUT_VOLUMES
         w->setChannelMap(info.channel_map, true);
 #endif
-        recsVBox->append(*w);
+        recsVBox->pack_start(*w, Gtk::PACK_SHRINK);
         w->unreference();
         w->index = info.index;
         w->clientIndex = info.client;
@@ -985,7 +986,7 @@ bool MainWindow::createEventRoleWidget() {
     };
 
     eventRoleWidget = RoleWidget::create();
-    streamsVBox->append(*eventRoleWidget);
+    streamsVBox->pack_start(*eventRoleWidget, Gtk::PACK_SHRINK);
     eventRoleWidget->unreference();
     eventRoleWidget->role = "sink-input-by-media-role:event";
     eventRoleWidget->setChannelMap(cm, true);
@@ -993,7 +994,7 @@ bool MainWindow::createEventRoleWidget() {
     eventRoleWidget->boldNameLabel->set_text("");
     eventRoleWidget->nameLabel->set_label(_("System Sounds"));
 
-    eventRoleWidget->iconImage->set_from_icon_name("multimedia-volume-control");
+    eventRoleWidget->iconImage->set_from_icon_name("multimedia-volume-control", PAVU_ICON_SIZE);
 
     eventRoleWidget->device = "";
 

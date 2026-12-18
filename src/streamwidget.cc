@@ -34,15 +34,17 @@ StreamWidget::StreamWidget(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Buil
     mpMainWindow(NULL) {
 
     /* MinimalStreamWidget member variables. */
-    channelsVBox = x->get_widget<Gtk::Box>("streamChannelsVBox");
-    nameLabel = x->get_widget<Gtk::Label>("streamNameLabel");
-    boldNameLabel = x->get_widget<Gtk::Label>("streamBoldNameLabel");
-    iconImage = x->get_widget<Gtk::Image>("streamIconImage");
+    x->get_widget("streamChannelsVBox", channelsVBox);
+    x->get_widget("streamNameLabel", nameLabel);
+    x->get_widget("streamBoldNameLabel", boldNameLabel);
+    x->get_widget("streamIconImage", iconImage);
 
-    lockToggleButton = x->get_widget<Gtk::ToggleButton>("streamLockToggleButton");
-    muteToggleButton = x->get_widget<Gtk::ToggleButton>("streamMuteToggleButton");
-    directionLabel = x->get_widget<Gtk::Label>("directionLabel");
-    deviceComboBox = x->get_widget<Gtk::ComboBoxText>("deviceComboBox");
+    x->get_widget("streamLockToggleButton", lockToggleButton);
+    x->get_widget("streamMuteToggleButton", muteToggleButton);
+    x->get_widget("directionLabel", directionLabel);
+    x->get_widget("deviceComboBox", deviceComboBox);
+    set_combo_ellipsize(deviceComboBox);
+    set_combo_ellipsize(deviceComboBox);
 
     muteToggleButton->signal_clicked().connect(sigc::mem_fun(*this, &StreamWidget::onMuteToggleButton));
     lockToggleButton->signal_clicked().connect(sigc::mem_fun(*this, &StreamWidget::onLockToggleButton));
@@ -59,34 +61,21 @@ void StreamWidget::init(MainWindow* mainWindow) {
 }
 
 void StreamWidget::addKillMenu(const char* killLabel) {
-    auto gesture = Gtk::GestureClick::create();
-    gesture->set_button(3);
-    gesture->set_exclusive(true);
-    gesture->signal_pressed().connect(sigc::mem_fun(*this, &StreamWidget::onContextTriggerEvent));
-    this->add_controller(gesture);
+    signal_button_press_event().connect(sigc::mem_fun(*this, &StreamWidget::onContextTriggerEvent), true);
 
-    const std::string actionName = "kill", groupName="streamwidget";
-    auto action = Gio::SimpleAction::create(actionName);
-    action->set_enabled(true);
-    action->signal_activate().connect(sigc::mem_fun(*this, &StreamWidget::onKill));
-
-    auto group = Gio::SimpleActionGroup::create();
-    group->add_action(action);
-
-    insert_action_group(groupName, group);
-
-    auto menuModel = Gio::Menu::create();
-    menuModel->append(killLabel, groupName + "." + actionName);
-    contextMenu.set_menu_model(menuModel);
-    contextMenu.set_parent(*this);
+    killMenuItem.set_label(killLabel);
+    killMenuItem.signal_activate().connect(sigc::mem_fun(*this, &StreamWidget::onKill));
+    contextMenu.append(killMenuItem);
+    contextMenu.attach_to_widget(*this);
+    contextMenu.show_all();
 }
 
-
-void StreamWidget::onContextTriggerEvent(gint n_press, gdouble x, gdouble y) {
-    if (n_press == 1) {
-        contextMenu.set_pointing_to(Gdk::Rectangle {(int) x, (int) y, 0 , 0});
-        contextMenu.popup();
+bool StreamWidget::onContextTriggerEvent(GdkEventButton* event) {
+    if (event->type == GDK_BUTTON_PRESS && event->button == 3) {
+        contextMenu.popup_at_pointer((GdkEvent*) event);
+        return true;
     }
+    return false;
 }
 
 void StreamWidget::setChannelMap(const pa_channel_map &m, bool can_decibel) {
@@ -96,7 +85,7 @@ void StreamWidget::setChannelMap(const pa_channel_map &m, bool can_decibel) {
 
     for (int i = 0; i < m.channels; i++) {
         ChannelWidget *cw = channelWidgets[i];
-        channelsVBox->prepend(*cw);
+        channelsVBox->pack_start(*cw, Gtk::PACK_SHRINK);
         cw->unreference();
     }
 
@@ -161,7 +150,7 @@ bool StreamWidget::timeoutEvent() {
 void StreamWidget::executeVolumeUpdate() {
 }
 
-void StreamWidget::onKill(const Glib::VariantBase& parameter) {
+void StreamWidget::onKill() {
 }
 
 void StreamWidget::onDeviceComboBoxChanged() {

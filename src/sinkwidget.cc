@@ -40,35 +40,35 @@ SinkWidget::SinkWidget(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Builder>
 #if HAVE_EXT_DEVICE_RESTORE_API
     uint8_t i = 0;
 
-    encodingSelect = x->get_widget<Gtk::Grid>("encodingSelect");
+    x->get_widget("encodingSelect", encodingSelect);
 
     encodings[i].encoding = PA_ENCODING_PCM;
-    encodings[i].widget = x->get_widget<Gtk::CheckButton>("encodingFormatPCM");
+    x->get_widget("encodingFormatPCM", encodings[i].widget);
     encodings[i].widget->signal_toggled().connect(sigc::mem_fun(*this, &SinkWidget::onEncodingsChange));
 
     ++i;
     encodings[i].encoding = PA_ENCODING_AC3_IEC61937;
-    encodings[i].widget = x->get_widget<Gtk::CheckButton>("encodingFormatAC3");
+    x->get_widget("encodingFormatAC3", encodings[i].widget);
     encodings[i].widget->signal_toggled().connect(sigc::mem_fun(*this, &SinkWidget::onEncodingsChange));
 
     ++i;
     encodings[i].encoding = PA_ENCODING_EAC3_IEC61937;
-    encodings[i].widget = x->get_widget<Gtk::CheckButton>("encodingFormatEAC3");
+    x->get_widget("encodingFormatEAC3", encodings[i].widget);
     encodings[i].widget->signal_toggled().connect(sigc::mem_fun(*this, &SinkWidget::onEncodingsChange));
 
     ++i;
     encodings[i].encoding = PA_ENCODING_MPEG_IEC61937;
-    encodings[i].widget = x->get_widget<Gtk::CheckButton>("encodingFormatMPEG");
+    x->get_widget("encodingFormatMPEG", encodings[i].widget);
     encodings[i].widget->signal_toggled().connect(sigc::mem_fun(*this, &SinkWidget::onEncodingsChange));
 
     ++i;
     encodings[i].encoding = PA_ENCODING_DTS_IEC61937;
-    encodings[i].widget = x->get_widget<Gtk::CheckButton>("encodingFormatDTS");
+    x->get_widget("encodingFormatDTS", encodings[i].widget);
     encodings[i].widget->signal_toggled().connect(sigc::mem_fun(*this, &SinkWidget::onEncodingsChange));
 
     ++i;
     encodings[i].encoding = PA_ENCODING_INVALID;
-    encodings[i].widget = x->get_widget<Gtk::CheckButton>("encodingFormatAAC");
+    x->get_widget("encodingFormatAAC", encodings[i].widget);
     encodings[i].widget->set_sensitive(false);
 #ifdef PA_ENCODING_MPEG2_AAC_IEC61937
     if (pa_context_get_server_protocol_version(get_context()) >= 28) {
@@ -79,7 +79,7 @@ SinkWidget::SinkWidget(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Builder>
 #endif
     ++i;
     encodings[i].encoding = PA_ENCODING_INVALID;
-    encodings[i].widget = x->get_widget<Gtk::CheckButton>("encodingFormatTRUEHD");
+    x->get_widget("encodingFormatTRUEHD", encodings[i].widget);
     encodings[i].widget->set_sensitive(false);
 #ifdef PA_ENCODING_TRUEHD_IEC61937
     if (pa_context_get_server_protocol_version(get_context()) >= 33) {
@@ -90,7 +90,7 @@ SinkWidget::SinkWidget(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Builder>
 #endif
     ++i;
     encodings[i].encoding = PA_ENCODING_INVALID;
-    encodings[i].widget = x->get_widget<Gtk::CheckButton>("encodingFormatDTSHD");
+    x->get_widget("encodingFormatDTSHD", encodings[i].widget);
     encodings[i].widget->set_sensitive(false);
 #ifdef PA_ENCODING_DTSHD_IEC61937
     if (pa_context_get_server_protocol_version(get_context()) >= 33) {
@@ -104,8 +104,8 @@ SinkWidget::SinkWidget(BaseObjectType* cobject, const Glib::RefPtr<Gtk::Builder>
 
 SinkWidget* SinkWidget::create(MainWindow* mainWindow) {
     SinkWidget* w;
-    Glib::RefPtr<Gtk::Builder> x = Gtk::Builder::create_from_resource("/org/pulseaudio/pavucontrol/ui/devicewidget.ui", "deviceWidget");
-    w = Gtk::Builder::get_widget_derived<SinkWidget>(x, "deviceWidget");
+    Glib::RefPtr<Gtk::Builder> x = Gtk::Builder::create_from_resource("/org/pulseaudio/pavucontrol/ui/devicewidget.ui");
+    x->get_widget_derived("deviceWidget", w);
     w->init(mainWindow, "sink");
     w->reference();
     return w;

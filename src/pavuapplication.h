@@ -25,7 +25,7 @@
 
 class PavuApplication : public Gtk::Application {
 public:
-    PavuApplication();
+    static Glib::RefPtr<PavuApplication> create();
 
     /* Main window */
     MainWindow *mainWindow;
@@ -39,12 +39,14 @@ public:
     static PavuApplication& get_instance();
 
 protected:
+    PavuApplication();
+
     // Override default signal handlers:
     void on_activate() override;
 
 private:
     MainWindow* create_window();
-    bool on_close_window();
+    bool on_close_window(GdkEventAny* event);
 
     pa_glib_mainloop *m;
 };
