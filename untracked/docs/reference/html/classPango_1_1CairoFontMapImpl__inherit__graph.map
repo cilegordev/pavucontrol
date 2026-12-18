@@ -1,0 +1,21 @@
+<map id="Pango::CairoFontMapImpl" name="Pango::CairoFontMapImpl">
+<area shape="rect" id="Node000001" title="Gdk::CairoFontMapImpl is a Pango::FontMap that implements the Pango::CairoFontMap interface." alt="" coords="73,445,261,471"/>
+<area shape="rect" id="Node000002" href="$classPango_1_1CairoFontMap.html" title="Pango::CairoFontMap is an interface implemented by font maps for use with Cairo." alt="" coords="5,372,164,397"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,404,156,443,152,447,107,408"/>
+<area shape="rect" id="Node000003" href="/opt/gnome/share/doc/glibmm-2.68/reference/glibmm-2.68.tag$classGlib_1_1Interface.html" title=" " alt="" coords="86,225,201,251"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="131,264,112,300,99,339,90,372,85,371,94,338,108,298,126,261"/>
+<area shape="rect" id="Node000009" href="/opt/gnome/share/doc/glibmm-2.68/reference/glibmm-2.68.tag$classGio_1_1ListModel.html" title=" " alt="" coords="122,299,237,324"/>
+<area shape="poly" id="edge10_Node000009_Node000003" title=" " alt="" coords="158,262,176,297,171,300,153,264"/>
+<area shape="rect" id="Node000004" href="/opt/gnome/share/doc/glibmm-2.68/reference/glibmm-2.68.tag$classGlib_1_1ObjectBase.html" title=" " alt="" coords="143,152,274,177"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="191,189,156,227,152,223,187,186"/>
+<area shape="rect" id="Node000008" href="/opt/gnome/share/doc/glibmm-2.68/reference/glibmm-2.68.tag$classGlib_1_1Object.html" title=" " alt="" coords="225,225,323,251"/>
+<area shape="poly" id="edge8_Node000008_Node000004" title=" " alt="" coords="231,186,265,223,261,227,227,189"/>
+<area shape="rect" id="Node000005" href="/opt/gnome/share/doc/libsigc++-3.0/reference/libsigc++-3.0.tag$structsigc_1_1trackable.html" title=" " alt="" coords="151,79,267,104"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="211,118,211,152,206,152,206,118"/>
+<area shape="rect" id="Node000006" href="/opt/gnome/share/doc/libsigc++-3.0/reference/libsigc++-3.0.tag$structsigc_1_1notifiable.html" title=" " alt="" coords="150,5,267,31"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="211,44,211,79,206,79,206,44"/>
+<area shape="rect" id="Node000007" href="$classPango_1_1FontMap.html" title="A Pango::FontMap represents the set of fonts available for a particular rendering system." alt="" coords="189,372,314,397"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="229,408,183,447,179,443,226,404"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="273,265,256,372,251,371,267,264"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="203,332,242,370,238,374,199,336"/>
+</map>
