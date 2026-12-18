@@ -81,7 +81,7 @@ Example_Pixbufs::Example_Pixbufs()
 
     set_size_request(m_back_width, m_back_height);
     m_refPixbuf = Gdk::Pixbuf::create(Gdk::COLORSPACE_RGB, false, 8, m_back_width, m_back_height);
-    m_DrawingArea.signal_draw().connect(sigc::mem_fun(*this, &Example_Pixbufs::on_drawingarea_draw));
+    m_DrawingArea.signal_draw().connect(sigc::mem_fun(*this, &Example_Pixbufs::on_drawingarea_draw), true);
     add(m_DrawingArea);
 
     m_tick_id = m_DrawingArea.add_tick_callback(

@@ -18,7 +18,7 @@
 
 #include <glibmm/object.h>
 #include <gdkmm/pixbuf.h>
-#include <glibmm/timeval.h>
+#include <glib.h>
 #include <gdk-pixbuf/gdk-pixbuf.h>
 
 _DEFS(gdkmm,gdk)
@@ -49,8 +49,8 @@ public:
   //TODO: GTimeVal is deprecated, but gdk_pixbuf_animation_iter_advance() is not deprecated,
   // and there is not replacement for it.
   _WRAP_METHOD_DOCS_ONLY(gdk_pixbuf_animation_iter_advance)
-  bool advance(const Glib::TimeVal& current_time);
-#m4 _CONVERSION(`const Glib::TimeVal&', `const GTimeVal*', static_cast<$2>(&$3))
+  bool advance(const GTimeVal& current_time);
+#m4 _CONVERSION(`const GTimeVal&', `const GTimeVal*', &$3)
   //_WRAP_METHOD(bool advance(const Glib::TimeVal& current_time), gdk_pixbuf_animation_iter_advance,
   //  deprecated "Use ??? instead.")
 

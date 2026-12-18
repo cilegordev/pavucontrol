@@ -25,7 +25,7 @@ _PINCLUDE(gtkmm/private/menushell_p.h)
 namespace Gtk
 {
 
-_WRAP_ENUM(PackDirection, GtkPackDirection, decl_prefix GTKMM_API)
+_WRAP_ENUM(PackDirection, GtkPackDirection, decl_prefix GTKMM_API, s#^(?=[A-Z])#PACK_DIRECTION_#)
 
 /** A standard menu bar which usually holds Gtk::Menu submenu items.
  * The useful methods are in the base class - Gtk::MenuShell.

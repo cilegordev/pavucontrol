@@ -58,7 +58,7 @@ class GDKMM_API Color;
 
 _WRAP_ENUM(ByteOrder, GdkByteOrder, decl_prefix GDKMM_API)
 _WRAP_ENUM(ModifierType, GdkModifierType, decl_prefix GDKMM_API)
-_WRAP_ENUM(ModifierIntent, GdkModifierIntent, decl_prefix GDKMM_API)
+_WRAP_ENUM(ModifierIntent, GdkModifierIntent, decl_prefix GDKMM_API, s#^(?=[A-Z])#MODIFIER_INTENT_#)
 _WRAP_ENUM(Status, GdkStatus, decl_prefix GDKMM_API)
 
 typedef GdkGeometry Geometry; //It's not used enough to justify having a wrapper.

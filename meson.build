@@ -5,7 +5,7 @@ project('gtkmm', 'c', 'cpp',
   version: '3.24.10',
   license: 'LGPLv2.1+',
   default_options: [
-    'cpp_std=c++11',
+    'cpp_std=c++17',
     'warning_level=1',
   ],
   meson_version: '>= 0.60.0', # required for install_tag keyword argument.
@@ -130,7 +130,7 @@ install_pkgconfigdir = install_libdir / 'pkgconfig'
 
 # glibmm recently gained Meson build support, so we can try looking
 # for its pkg-config files on Visual Studio as well
-glibmm_req = '>= 2.54.0'
+glibmm_req = '>= 2.70.0'
 
 # Gtk supported pkg-config files on MSVC files for a good while, so just use that
 gtk_req = '>= 3.24.0'
@@ -139,23 +139,23 @@ gtk_dep = dependency('gtk+-3.0', version: gtk_req)
 cairomm_req = '>= 1.12.0'
 cairomm_dep = dependency('cairomm-1.0', version: cairomm_req)
 
-pangomm_req = '>= 2.38.2'
-pangomm_dep = dependency('pangomm-1.4', version: pangomm_req)
+pangomm_req = '>= 2.54.0'
+pangomm_dep = dependency('pangomm-2.48', version: pangomm_req)
 
 gdk_pixbuf_req = '>= 2.35.5'
 gdk_pixbuf_dep = dependency('gdk-pixbuf-2.0', version: gdk_pixbuf_req)
 
-# atkmm is required in maintainer mode even if atkmm API shall not be built.
-# gmmproc must be able to find atkmm's installed M4 files.
-atkmm_req = '>= 2.24.2'
-atkmm_dep = dependency('atkmm-1.6', version: atkmm_req, required: build_atkmm_api or maintainer_mode)
+# atkmm is only needed if the atkmm API is built. It is not ported.
+atkmm_req = '>= 2.36.0'
+atkmm_dep = dependency('atkmm-2.36', version: atkmm_req, required: build_atkmm_api,
+  disabler: false)
 
 epoxy_req = '>= 1.2'
 epoxy_dep = dependency('epoxy', version: epoxy_req, required: build_demos)
 
 # The -mm libraries do not yet have pkg-config files for MSVC builds,
 # so check for them manually
-glibmm_req_minor_ver = '4'
+glibmm_req_minor_ver = '68'
 
 glibmm_dep = dependency('glibmm-2.@0@'.format(glibmm_req_minor_ver), version: glibmm_req)
 giomm_dep = dependency('giomm-2.@0@'.format(glibmm_req_minor_ver), version: glibmm_req)
@@ -164,7 +164,7 @@ giomm_dep = dependency('giomm-2.@0@'.format(glibmm_req_minor_ver), version: glib
 gmmproc_dir = glibmm_dep.get_variable('gmmprocdir')
 
 gmmproc_extra_m4_dirs = [pangomm_dep.get_variable('gmmprocm4dir')]
-if atkmm_dep.found()
+if build_atkmm_api and atkmm_dep.found()
   gmmproc_extra_m4_dirs += [atkmm_dep.get_variable('gmmprocm4dir')]
 endif
 
@@ -200,7 +200,7 @@ gdkmm_requires = [
   'giomm-2.@0@'.format(glibmm_req_minor_ver), glibmm_req,
   'gtk+-3.0', gtk_req,
   'cairomm-1.0', cairomm_req,
-  'pangomm-1.4', cairomm_req,
+  'pangomm-2.48', pangomm_req,
   'gdk-pixbuf-2.0', gdk_pixbuf_req,
 ]
 
@@ -209,7 +209,7 @@ gtkmm_requires = gdkmm_requires
 
 if build_atkmm_api
   gtkmm_build_dep += [atkmm_dep]
-  gtkmm_requires += ['atkmm-1.6', atkmm_req]
+  gtkmm_requires += ['atkmm-2.36', atkmm_req]
 endif
 
 # not Windows

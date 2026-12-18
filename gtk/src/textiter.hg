@@ -31,7 +31,7 @@ namespace Gtk
 {
 
 _CC_INCLUDE(gtk/gtk.h)
-_WRAP_ENUM(TextSearchFlags, GtkTextSearchFlags, decl_prefix GTKMM_API)
+_WRAP_ENUM(TextSearchFlags, GtkTextSearchFlags, decl_prefix GTKMM_API, s#^(?=[A-Z])#TEXT_SEARCH_#)
 
 class GTKMM_API TextBuffer;
 class GTKMM_API TextMark;

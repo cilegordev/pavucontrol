@@ -123,11 +123,11 @@ void Example_TextView::create_tags(Glib::RefPtr<Gtk::TextBuffer>& refBuffer)
   Glib::RefPtr<Gtk::TextBuffer::Tag> refTag;
 
   refTag = refBuffer->create_tag("heading");
-  refTag->property_weight() = Pango::WEIGHT_BOLD;
+  refTag->property_weight() = Pango::Weight::BOLD;
   refTag->property_size() = 15 * Pango::SCALE;
 
-  refBuffer->create_tag("italic")->property_style() = Pango::STYLE_ITALIC;
-  refBuffer->create_tag("bold")->property_weight() = Pango::WEIGHT_BOLD;
+  refBuffer->create_tag("italic")->property_style() = Pango::Style::ITALIC;
+  refBuffer->create_tag("bold")->property_weight() = Pango::Weight::BOLD;
   refBuffer->create_tag("big")->property_size() = 20 * Pango::SCALE;
   refBuffer->create_tag("xx-small")->property_scale() = Pango::SCALE_XX_SMALL;
   refBuffer->create_tag("x-large")->property_scale() = Pango::SCALE_X_LARGE;
@@ -150,8 +150,8 @@ void Example_TextView::create_tags(Glib::RefPtr<Gtk::TextBuffer>& refBuffer)
   refTag->property_right_margin() = 50;
 
   refBuffer->create_tag("strikethrough")->property_strikethrough() = true;
-  refBuffer->create_tag("underline")->property_underline() = Pango::UNDERLINE_SINGLE;
-  refBuffer->create_tag("double_underline")->property_underline() = Pango::UNDERLINE_DOUBLE;
+  refBuffer->create_tag("underline")->property_underline() = Pango::Underline::SINGLE;
+  refBuffer->create_tag("double_underline")->property_underline() = Pango::Underline::DOUBLE;
 
   refTag = refBuffer->create_tag("superscript");
   refTag->property_rise() = 10 * Pango::SCALE;	  /* 10 pixels */

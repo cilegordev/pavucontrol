@@ -34,8 +34,8 @@ namespace Gtk
  */
 
 _CC_INCLUDE(gtk/gtk.h)
-_WRAP_ENUM(DialogFlags, GtkDialogFlags, decl_prefix GTKMM_API)
-_WRAP_ENUM(ResponseType, GtkResponseType, decl_prefix GTKMM_API)
+_WRAP_ENUM(DialogFlags, GtkDialogFlags, decl_prefix GTKMM_API, s#^(?=[A-Z])#DIALOG_#)
+_WRAP_ENUM(ResponseType, GtkResponseType, decl_prefix GTKMM_API, s#^(?=[A-Z])#RESPONSE_#)
 
 /** Create popup windows.
  *

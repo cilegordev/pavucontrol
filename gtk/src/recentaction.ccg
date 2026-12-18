@@ -42,17 +42,17 @@ _DEPRECATE_IFDEF_END
 _DEPRECATE_IFDEF_START
 Glib::RefPtr<RecentAction> RecentAction::create(const Glib::ustring& name, const Glib::ustring& label, const Glib::ustring& tooltip)
 {
-  return Glib::RefPtr<RecentAction>( new RecentAction(name, StockID(), label, tooltip) );
+  return Glib::make_refptr_for_instance<RecentAction>(new RecentAction(name, StockID(), label, tooltip));
 }
 
 Glib::RefPtr<RecentAction> RecentAction::create(const Glib::ustring& name, const Gtk::StockID& stock_id, const Glib::ustring& label, const Glib::ustring& tooltip)
 {
-  return Glib::RefPtr<RecentAction>( new RecentAction(name, stock_id, label, tooltip) );
+  return Glib::make_refptr_for_instance<RecentAction>(new RecentAction(name, stock_id, label, tooltip));
 }
 
 Glib::RefPtr<RecentAction> RecentAction::create(const Glib::ustring& name, const Gtk::StockID& stock_id, const Glib::ustring& label, const Glib::ustring& tooltip, const Glib::RefPtr<RecentManager>& recent_manager)
 {
-  return Glib::RefPtr<RecentAction>( new RecentAction(name, stock_id, label, tooltip, recent_manager) );
+  return Glib::make_refptr_for_instance<RecentAction>(new RecentAction(name, stock_id, label, tooltip, recent_manager));
 }
 _DEPRECATE_IFDEF_END
 

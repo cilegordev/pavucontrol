@@ -24,7 +24,7 @@ _PINCLUDE(glibmm/private/object_p.h)
 
 namespace Gdk
 {
-_WRAP_ENUM(SeatCapabilities, GdkSeatCapabilities, decl_prefix GDKMM_API)
+_WRAP_ENUM(SeatCapabilities, GdkSeatCapabilities, decl_prefix GDKMM_API, s#^(?=[A-Z])#SEAT_CAPABILITY_#)
 
 class GDKMM_API Display;
 class GDKMM_API Window;
@@ -52,7 +52,7 @@ public:
    *
    * @newin{3,20}
    */
-  typedef sigc::slot<void, const Glib::RefPtr<Window>&> SlotGrabPrepare;
+  typedef sigc::slot<void(const Glib::RefPtr<Window>&)> SlotGrabPrepare;
 
   _WRAP_METHOD(GrabStatus grab(const Glib::RefPtr<Window>& window,
                SeatCapabilities capabilities,

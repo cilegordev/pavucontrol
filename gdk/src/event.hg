@@ -47,8 +47,8 @@ _WRAP_ENUM(EventType, GdkEventType,
   decl_prefix GDKMM_API
 )
 
-_WRAP_ENUM(AxisUse, GdkAxisUse, decl_prefix GDKMM_API)
-_WRAP_ENUM(AxisFlags, GdkAxisFlags, decl_prefix GDKMM_API)
+_WRAP_ENUM(AxisUse, GdkAxisUse, decl_prefix GDKMM_API, s#^(?=[A-Z])#AXIS_#)
+_WRAP_ENUM(AxisFlags, GdkAxisFlags, decl_prefix GDKMM_API, s#^(?=[A-Z])#AXIS_FLAG_#)
 
 //TODO: Actually use this class instead of GdkEvent?
 class GDKMM_API Event

@@ -33,7 +33,7 @@ namespace Gtk
 {
 
 _CC_INCLUDE(gtk/gtk.h)
-_WRAP_ENUM(TextWindowType, GtkTextWindowType, decl_prefix GTKMM_API)
+_WRAP_ENUM(TextWindowType, GtkTextWindowType, decl_prefix GTKMM_API, s#^(?=[A-Z])#TEXT_WINDOW_#)
 
 
 /** @defgroup TextView TextView Classes

@@ -25,7 +25,7 @@ _PINCLUDE(glibmm/private/object_p.h)
 namespace Gtk
 {
 
-_WRAP_ENUM(FileFilterFlags, GtkFileFilterFlags, decl_prefix GTKMM_API)
+_WRAP_ENUM(FileFilterFlags, GtkFileFilterFlags, decl_prefix GTKMM_API, s#^(?=[A-Z])#FILE_FILTER_#)
 
 /** A filter for selecting a file subset.
  *
@@ -90,7 +90,7 @@ public:
    * bool on_custom(const Gtk::FileFilter::Info& filter_info);
    * @endcode
    */
-  typedef sigc::slot<bool, const Info&> SlotCustom;
+  typedef sigc::slot<bool(const Info&)> SlotCustom;
 
   /**
    * Adds a rule to a filter that allows files based on a SlotCustom function.

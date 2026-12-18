@@ -43,7 +43,7 @@ namespace Gtk
  * @newin{3,14}
  */
 
-_WRAP_ENUM(PropagationPhase, GtkPropagationPhase, decl_prefix GTKMM_API)
+_WRAP_ENUM(PropagationPhase, GtkPropagationPhase, decl_prefix GTKMM_API, s#^(?=[A-Z])#PHASE_#)
 
 /** Self-contained handler of series of events.
  *

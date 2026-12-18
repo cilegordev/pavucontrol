@@ -24,7 +24,6 @@ _CONFIGINCLUDE(gtkmmconfig.h)
 #include <giomm/menumodel.h>
 #include <giomm/menu.h>
 #include <vector>
-#include <glibmm/arrayhandle.h>
 
 
 _DEFS(gtkmm,gtk)
@@ -38,7 +37,7 @@ typedef struct _GtkWindow GtkWindow;
 namespace Gtk
 {
 
-_WRAP_ENUM(ApplicationInhibitFlags, GtkApplicationInhibitFlags, decl_prefix GTKMM_API)
+_WRAP_ENUM(ApplicationInhibitFlags, GtkApplicationInhibitFlags, decl_prefix GTKMM_API, s#^(?=[A-Z])#APPLICATION_INHIBIT_#)
 
 class GTKMM_API Window;
 
@@ -117,7 +116,7 @@ protected:
    *
    * @newin{3,4}
    */
-  explicit Application(const Glib::ustring& application_id = Glib::ustring(), Gio::ApplicationFlags flags = Gio::APPLICATION_FLAGS_NONE);
+  explicit Application(const Glib::ustring& application_id = Glib::ustring(), Gio::Application::Flags flags = Gio::Application::Flags::NONE);
   _IGNORE(gtk_application_new)
   _IGNORE(gtk_application_window_new)
 
@@ -151,7 +150,7 @@ protected:
    *
    * @newin{3,4}
    */
-  explicit Application(int& argc, char**& argv, const Glib::ustring& application_id = Glib::ustring(), Gio::ApplicationFlags flags = Gio::APPLICATION_FLAGS_NONE);
+  explicit Application(int& argc, char**& argv, const Glib::ustring& application_id = Glib::ustring(), Gio::Application::Flags flags = Gio::Application::Flags::NONE);
 
 public:
 
@@ -171,7 +170,7 @@ public:
    *
    * @newin{3,4}
    */
-  static Glib::RefPtr<Application> create(const Glib::ustring& application_id = Glib::ustring(), Gio::ApplicationFlags flags = Gio::APPLICATION_FLAGS_NONE);
+  static Glib::RefPtr<Application> create(const Glib::ustring& application_id = Glib::ustring(), Gio::Application::Flags flags = Gio::Application::Flags::NONE);
 
   /** Creates a new Application instance.
    *
@@ -199,7 +198,7 @@ public:
    * @param flags The application flags.
    * @newin{3,4}
    */
-  static Glib::RefPtr<Application> create(int& argc, char**& argv, const Glib::ustring& application_id = Glib::ustring(), Gio::ApplicationFlags flags = Gio::APPLICATION_FLAGS_NONE);
+  static Glib::RefPtr<Application> create(int& argc, char**& argv, const Glib::ustring& application_id = Glib::ustring(), Gio::Application::Flags flags = Gio::Application::Flags::NONE);
 
 #m4 _CONVERSION(`GList*',`std::vector<Window*>',`Glib::ListHandler<Window*>::list_to_vector($3, Glib::OWNERSHIP_NONE)')
   _WRAP_METHOD(std::vector<Window*> get_windows(), gtk_application_get_windows)

@@ -26,9 +26,9 @@ class ExampleOptionGroup : public Glib::OptionGroup
 public:
   ExampleOptionGroup();
 
-  bool on_pre_parse(Glib::OptionContext& context, Glib::OptionGroup& group) override;
-  bool on_post_parse(Glib::OptionContext& context, Glib::OptionGroup& group) override;
-  void on_error(Glib::OptionContext& context, Glib::OptionGroup& group) override;
+  bool on_pre_parse(Glib::OptionContext& context) override;
+  bool on_post_parse(Glib::OptionContext& context) override;
+  void on_error(Glib::OptionContext& context, const Glib::Error& error) override;
 
   //These int instances should live as long as the OptionGroup to which they are added,
   //and as long as the OptionContext to which those OptionGroups are added.
@@ -73,21 +73,21 @@ ExampleOptionGroup::ExampleOptionGroup()
   add_entry(entry5, m_arg_list);
 }
 
-bool ExampleOptionGroup::on_pre_parse(Glib::OptionContext& context, Glib::OptionGroup& group)
+bool ExampleOptionGroup::on_pre_parse(Glib::OptionContext& context)
 {
   //This is called before the m_arg_* instances are given their values.
-  return Glib::OptionGroup::on_pre_parse(context, group);
+  return Glib::OptionGroup::on_pre_parse(context);
 }
 
-bool ExampleOptionGroup::on_post_parse(Glib::OptionContext& context, Glib::OptionGroup& group)
+bool ExampleOptionGroup::on_post_parse(Glib::OptionContext& context)
 {
   //This is called after the m_arg_* instances are given their values.
-  return Glib::OptionGroup::on_post_parse(context, group);
+  return Glib::OptionGroup::on_post_parse(context);
 }
 
-void ExampleOptionGroup::on_error(Glib::OptionContext& context, Glib::OptionGroup& group)
+void ExampleOptionGroup::on_error(Glib::OptionContext& context, const Glib::Error& error)
 {
-  Glib::OptionGroup::on_error(context, group);
+  Glib::OptionGroup::on_error(context, error);
 }
 
 int main(int argc, char *argv[])

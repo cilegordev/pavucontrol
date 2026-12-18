@@ -151,3 +151,20 @@ or
 ```
   $ make dist
 ```
+
+# Port to glibmm-2.68 (>= 2.70.0) - EXPERIMENTAL
+
+Not ABI compatible with official gtkmm 3 (libgtkmm-3.0.so.1). The file names are the same as official gtkmm 3, so it replaces it.
+
+Requires glibmm/giomm >= 2.70, pangomm-2.48 >= 2.54 (cairomm-1.0 variant), C++17.
+Build with meson only (autotools and MSVC files are not ported). atkmm is disabled and unsupported.
+
+## API differences from gtkmm 3
+* Glib::RefPtr is std::shared_ptr slots are sigc::slot<R(Args)>.
+* Signals returning a value need connect(slot, after).
+* Pango, Gio and Glib enums follow the newer dependencies. Gtk/Gdk enum names are unchanged.
+* PixbufAnimationIter::advance() takes const GTimeVal&.
+* Removed properties (use the getters/setters): Screen font-options, "surface" (CellRendererPixbuf, Image),
+  Image "icon-set", Widget "style".
+
+The library links libsigc++ 3, while cairomm-1.0 uses libsigc++ 2. Do not use cairomm APIs taking sigc::slot.

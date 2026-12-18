@@ -21,6 +21,8 @@
 #include <gtkmm/treeview_private.h> //For SignalProxy_RowSeparator.
 #include <gtk/gtk.h>
 
+#include <gtkmm/cellarea.h>
+
 namespace Gtk
 {
 

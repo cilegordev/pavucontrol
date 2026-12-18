@@ -6,7 +6,7 @@ option('dist-warnings', type: 'combo', choices: ['no', 'min', 'max', 'fatal'], v
   description: 'Compiler warning level when a tarball is created')
 option('build-deprecated-api', type: 'boolean', value: true,
   description: 'Build deprecated API and include it in the library')
-option('build-atkmm-api', type: 'boolean', value: true,
+option('build-atkmm-api', type: 'boolean', value: false,
   description: 'Build atkmm API and include it in the library')
 option('build-x11-api', type: 'combo', choices: ['false', 'if-enabled-in-gdk', 'true'],
   value: 'if-enabled-in-gdk', description: 'Build X11 API and include it in the library')

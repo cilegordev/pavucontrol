@@ -30,8 +30,8 @@ _PINCLUDE(glibmm/private/object_p.h)
 namespace Gdk
 {
 
-_WRAP_ENUM(DragAction, GdkDragAction, decl_prefix GDKMM_API)
-_WRAP_ENUM(DragProtocol, GdkDragProtocol, decl_prefix GDKMM_API)
+_WRAP_ENUM(DragAction, GdkDragAction, decl_prefix GDKMM_API, s#^(?=[A-Z])#ACTION_#)
+_WRAP_ENUM(DragProtocol, GdkDragProtocol, decl_prefix GDKMM_API, s#^(?=[A-Z])#DRAG_PROTO_#)
 
 /** A Gdk::DragContext holds information about a drag in progress. It is used on both source and destination sides.
  */

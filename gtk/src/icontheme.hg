@@ -29,7 +29,7 @@ _PINCLUDE(glibmm/private/object_p.h)
 namespace Gtk
 {
 
-_WRAP_ENUM(IconLookupFlags, GtkIconLookupFlags, NO_GTYPE, decl_prefix GTKMM_API)
+_WRAP_ENUM(IconLookupFlags, GtkIconLookupFlags, NO_GTYPE, decl_prefix GTKMM_API, s#^(?=[A-Z])#ICON_LOOKUP_#)
 
 /** Exception class for Gtk::IconTheme errors.
  */

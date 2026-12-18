@@ -24,7 +24,7 @@ _PINCLUDE(gtkmm/private/bin_p.h)
 
 namespace Gtk
 {
-_WRAP_ENUM(PopoverConstraint, GtkPopoverConstraint, decl_prefix GTKMM_API)
+_WRAP_ENUM(PopoverConstraint, GtkPopoverConstraint, decl_prefix GTKMM_API, s#^(?=[A-Z])#POPOVER_CONSTRAINT_#)
 
 /** Context dependent bubbles.
  *

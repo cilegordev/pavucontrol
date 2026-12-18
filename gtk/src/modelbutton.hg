@@ -22,7 +22,7 @@ _PINCLUDE(gtkmm/private/button_p.h)
 
 namespace Gtk
 {
-_WRAP_ENUM(ButtonRole, GtkButtonRole, decl_prefix GTKMM_API)
+_WRAP_ENUM(ButtonRole, GtkButtonRole, decl_prefix GTKMM_API, s#^(?=[A-Z])#BUTTON_ROLE_#)
 
 /** A button that uses a Gio::Action as model.
  *
@@ -64,7 +64,7 @@ public:
   _CTOR_DEFAULT
 
   _WRAP_PROPERTY("role", ButtonRole)
-  _WRAP_PROPERTY("icon", Gio::Icon)
+  _WRAP_PROPERTY("icon", Glib::RefPtr<Gio::Icon>)
   _WRAP_PROPERTY("text", Glib::ustring)
   _WRAP_PROPERTY("active", bool)
   _WRAP_PROPERTY("menu-name", Glib::ustring)

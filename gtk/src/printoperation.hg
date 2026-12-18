@@ -30,9 +30,9 @@ _PINCLUDE(gtk/gtk.h)
 namespace Gtk
 {
 
-_WRAP_ENUM(PrintStatus, GtkPrintStatus, decl_prefix GTKMM_API)
-_WRAP_ENUM(PrintOperationResult, GtkPrintOperationResult, decl_prefix GTKMM_API)
-_WRAP_ENUM(PrintOperationAction, GtkPrintOperationAction, decl_prefix GTKMM_API)
+_WRAP_ENUM(PrintStatus, GtkPrintStatus, decl_prefix GTKMM_API, s#^(?=[A-Z])#PRINT_STATUS_#)
+_WRAP_ENUM(PrintOperationResult, GtkPrintOperationResult, decl_prefix GTKMM_API, s#^(?=[A-Z])#PRINT_OPERATION_RESULT_#)
+_WRAP_ENUM(PrintOperationAction, GtkPrintOperationAction, decl_prefix GTKMM_API, s#^(?=[A-Z])#PRINT_OPERATION_ACTION_#)
 _WRAP_GERROR(PrintError, GtkPrintError, GTK_PRINT_ERROR, decl_prefix GTKMM_API)
 
 /** @defgroup Printing Printing
@@ -221,7 +221,7 @@ public:
   /** For example,
    * void on_setup_done(const Glib::RefPtr<PageSetup>& page_setup);
    */
-  typedef sigc::slot< void, const Glib::RefPtr<PageSetup>& > SlotPrintSetupDone;
+  typedef sigc::slot<void(const Glib::RefPtr<PageSetup>&)> SlotPrintSetupDone;
 
   /** Runs a page setup dialog, letting the user modify the values from page_setup.
    *

@@ -29,7 +29,7 @@ namespace Gtk
 {
 
 _CC_INCLUDE(gtk/gtk.h)
-_WRAP_ENUM(NotebookTab, GtkNotebookTab, decl_prefix GTKMM_API)
+_WRAP_ENUM(NotebookTab, GtkNotebookTab, decl_prefix GTKMM_API, s#^(?=[A-Z])#NOTEBOOK_TAB_#)
 
 /** Container which shows one of its children at a time, in tabbed windows.
  *

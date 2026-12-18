@@ -27,11 +27,11 @@ _PINCLUDE(glibmm/private/object_p.h)
 namespace Gtk
 {
 
-_WRAP_ENUM(PrintDuplex, GtkPrintDuplex, decl_prefix GTKMM_API)
-_WRAP_ENUM(PrintQuality, GtkPrintQuality, decl_prefix GTKMM_API)
-_WRAP_ENUM(PrintPages, GtkPrintPages, decl_prefix GTKMM_API)
-_WRAP_ENUM(PageSet, GtkPageSet, decl_prefix GTKMM_API)
-_WRAP_ENUM(NumberUpLayout, GtkNumberUpLayout, decl_prefix GTKMM_API)
+_WRAP_ENUM(PrintDuplex, GtkPrintDuplex, decl_prefix GTKMM_API, s#^(?=[A-Z])#PRINT_DUPLEX_#)
+_WRAP_ENUM(PrintQuality, GtkPrintQuality, decl_prefix GTKMM_API, s#^(?=[A-Z])#PRINT_QUALITY_#)
+_WRAP_ENUM(PrintPages, GtkPrintPages, decl_prefix GTKMM_API, s#^(?=[A-Z])#PRINT_PAGES_#)
+_WRAP_ENUM(PageSet, GtkPageSet, decl_prefix GTKMM_API, s#^(?=[A-Z])#PAGE_SET_#)
+_WRAP_ENUM(NumberUpLayout, GtkNumberUpLayout, decl_prefix GTKMM_API, s#^(?=[A-Z])#NUMBER_UP_LAYOUT_#)
 
 /** A PrintSettings object represents the settings of a print dialog in a system-independent way.
  * The main use for this object is that once you've printed you can get a settings object that
@@ -182,7 +182,7 @@ public:
   /** For example,
    * void on_foreach_setting(const Glib::ustring& key, const Glib::ustring& value);
    */
-  typedef sigc::slot<void, const Glib::ustring&, const Glib::ustring&> SlotForeach;
+  typedef sigc::slot<void(const Glib::ustring&, const Glib::ustring&)> SlotForeach;
 
   /** Calls a function for each print setting.
   * @param slot The callback to call for each print setting.

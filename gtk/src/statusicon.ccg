@@ -33,13 +33,13 @@ StatusIcon::StatusIcon(const StockID& stock)
 #ifndef GTKMM_DISABLE_DEPRECATED
 Glib::RefPtr<StatusIcon> StatusIcon::create(const StockID& stock_id)
 {
-  return Glib::RefPtr<StatusIcon>( new StatusIcon(stock_id) );
+  return Glib::make_refptr_for_instance<StatusIcon>(new StatusIcon(stock_id));
 }
 #endif // GTKMM_DISABLE_DEPRECATED
 
 Glib::RefPtr<StatusIcon> StatusIcon::create_from_file(const std::string& filename)
 {
-  Glib::RefPtr<StatusIcon> status_icon( new StatusIcon() );
+  auto status_icon = Glib::make_refptr_for_instance<StatusIcon>( new StatusIcon() );
   status_icon->set_from_file(Glib::ustring(filename));
   return status_icon;
 }

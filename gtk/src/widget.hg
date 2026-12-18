@@ -64,9 +64,9 @@ namespace Gtk
 {
 
 _CC_INCLUDE(gtk/gtk.h)
-_WRAP_ENUM(DestDefaults, GtkDestDefaults, decl_prefix GTKMM_API)
-_WRAP_ENUM(WidgetHelpType, GtkWidgetHelpType, decl_prefix GTKMM_API)
-_WRAP_ENUM(DragResult, GtkDragResult, decl_prefix GTKMM_API)
+_WRAP_ENUM(DestDefaults, GtkDestDefaults, decl_prefix GTKMM_API, s#^(?=[A-Z])#DEST_DEFAULT_#)
+_WRAP_ENUM(WidgetHelpType, GtkWidgetHelpType, decl_prefix GTKMM_API, s#^(?=[A-Z])#WIDGET_HELP_#)
+_WRAP_ENUM(DragResult, GtkDragResult, decl_prefix GTKMM_API, s#^(?=[A-Z])#DRAG_RESULT_#)
 
 class GTKMM_API Action;
 class GTKMM_API Style;
@@ -895,7 +895,7 @@ _CONVERSION(`GdkScreen*',`const Glib::RefPtr<Gdk::Screen>&',`Glib::wrap($3, true
   _WRAP_PROPERTY("has_default", bool)
   _WRAP_PROPERTY("receives_default", bool)
   _WRAP_PROPERTY("composite_child", bool)
-  _WRAP_PROPERTY("style", Glib::RefPtr<Style>, deprecated "Don't use this API. There is no Style class in gtkmm 3.")
+  // The "style" property has no Glib::Value<> type in glibmm-2.68.
   _WRAP_PROPERTY("events", Gdk::EventMask)
   _WRAP_PROPERTY("has_tooltip", bool)
   _WRAP_PROPERTY("tooltip_markup", Glib::ustring)
