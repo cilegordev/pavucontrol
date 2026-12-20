@@ -703,3 +703,6 @@ _CONVERSION(`GPermission*',`Glib::RefPtr<Gio::Permission>',`Glib::wrap($3)')
 
 _CONVERSION(`const Glib::RefPtr<Pango::FontMap>&',`PangoFontMap*',__CONVERT_REFPTR_TO_P)
 _CONVERSION(`const Glib::RefPtr<const Pango::FontMap>&',`PangoFontMap*',__CONVERT_CONST_REFPTR_TO_P)
+_CONVERSION(`char*',`Glib::ustring',`Glib::convert_const_gchar_ptr_to_ustring($3)')
+_CONVERSION(`Glib::ustring',`gchar*',`g_strdup(($3).c_str())')
+

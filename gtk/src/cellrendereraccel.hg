@@ -26,7 +26,7 @@ _PINCLUDE(gtkmm/private/cellrenderertext_p.h)
 namespace Gtk
 {
 
-_WRAP_ENUM(CellRendererAccelMode, GtkCellRendererAccelMode, decl_prefix GTKMM_API)
+_WRAP_ENUM(CellRendererAccelMode, GtkCellRendererAccelMode, decl_prefix GTKMM_API, s#^(?=[A-Z])#CELL_RENDERER_ACCEL_MODE_#)
 
 /**
  * Renders a keyboard accelerator in a cell.

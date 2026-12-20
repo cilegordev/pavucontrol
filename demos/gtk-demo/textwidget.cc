@@ -52,17 +52,17 @@ TextWidget::TextWidget(bool is_source)
 
     refTag = m_refTextBuffer->create_tag("string");
     refTag->property_foreground() = "RosyBrown";
-    refTag->property_weight() = Pango::WEIGHT_BOLD;
+    refTag->property_weight() = Pango::Weight::BOLD;
 
     refTag = m_refTextBuffer->create_tag("control");
     refTag->property_foreground() = "purple";
 
     refTag = m_refTextBuffer->create_tag("preprocessor");
-    refTag->property_style() = Pango::STYLE_OBLIQUE;
+    refTag->property_style() = Pango::Style::OBLIQUE;
     refTag->property_foreground() = "burlywood4";
 
     refTag = m_refTextBuffer->create_tag("function");
-    refTag->property_weight() = Pango::WEIGHT_BOLD;
+    refTag->property_weight() = Pango::Weight::BOLD;
     refTag->property_foreground() = "DarkGoldenrod4";
   }
   else

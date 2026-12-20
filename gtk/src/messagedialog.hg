@@ -26,7 +26,7 @@ namespace Gtk
 {
 
 _CC_INCLUDE(gtk/gtk.h)
-_WRAP_ENUM(ButtonsType, GtkButtonsType, decl_prefix GTKMM_API)
+_WRAP_ENUM(ButtonsType, GtkButtonsType, decl_prefix GTKMM_API, s#^(?=[A-Z])#BUTTONS_#)
 
 
 /** Convenient message window.

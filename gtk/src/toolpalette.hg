@@ -27,7 +27,7 @@ _PINCLUDE(gtkmm/private/container_p.h)
 namespace Gtk
 {
 
-_WRAP_ENUM(ToolPaletteDragTargets, GtkToolPaletteDragTargets, decl_prefix GTKMM_API)
+_WRAP_ENUM(ToolPaletteDragTargets, GtkToolPaletteDragTargets, decl_prefix GTKMM_API, s#^(?=[A-Z])#TOOL_PALETTE_DRAG_#)
 
 /** A ToolPalette allows you to add ToolItems to a palette-like container with
  * various categories and drag and drop support.

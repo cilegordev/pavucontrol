@@ -27,6 +27,8 @@
 
 typedef Gtk::Action Action;
 
+#include <gtkmm/actiongroup.h>
+
 namespace Gtk
 {
 
@@ -45,17 +47,17 @@ _DEPRECATE_IFDEF_END
 _DEPRECATE_IFDEF_START
 Glib::RefPtr<Action> Action::create(const Glib::ustring& name, const Glib::ustring& label, const Glib::ustring& tooltip)
 {
-  return Glib::RefPtr<Action>( new Action(name, Gtk::StockID(), label, tooltip) );
+  return Glib::make_refptr_for_instance<Action>(new Action(name, Gtk::StockID(), label, tooltip));
 }
 
 Glib::RefPtr<Action> Action::create(const Glib::ustring& name, const Gtk::StockID& stock_id, const Glib::ustring& label, const Glib::ustring& tooltip)
 {
-  return Glib::RefPtr<Action>( new Action(name, stock_id, label, tooltip) );
+  return Glib::make_refptr_for_instance<Action>(new Action(name, stock_id, label, tooltip));
 }
 
 Glib::RefPtr<Action> Action::create_with_icon_name(const Glib::ustring& name, const Glib::ustring& icon_name, const Glib::ustring& label, const Glib::ustring& tooltip)
 {
-  return Glib::RefPtr<Action>( new Action(name, icon_name, label, tooltip) );
+  return Glib::make_refptr_for_instance<Action>(new Action(name, icon_name, label, tooltip));
 }
 _DEPRECATE_IFDEF_END
 

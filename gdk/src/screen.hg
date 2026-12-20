@@ -148,7 +148,8 @@ _DEPRECATE_IFDEF_END
   _WRAP_SIGNAL(void composited_changed(), composited-changed, no_default_handler)
   _WRAP_SIGNAL(void monitors_changed(), monitors-changed, no_default_handler)
 
-  _WRAP_PROPERTY("font-options", ::Cairo::FontOptions)
+  // The "font-options" property has no Glib::Value<> type in glibmm-2.68.
+  // Use get_font_options()/set_font_options().
   _WRAP_PROPERTY("resolution", double)
 };
 

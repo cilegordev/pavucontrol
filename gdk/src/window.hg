@@ -34,17 +34,17 @@ _PINCLUDE(glibmm/private/object_p.h)
 namespace Gdk
 {
 
-_WRAP_ENUM(WindowState, GdkWindowState, decl_prefix GDKMM_API)
-_WRAP_ENUM(WindowType, GdkWindowType, decl_prefix GDKMM_API)
-_WRAP_ENUM(WindowAttributesType, GdkWindowAttributesType, decl_prefix GDKMM_API)
-_WRAP_ENUM(WindowHints, GdkWindowHints, decl_prefix GDKMM_API)
-_WRAP_ENUM(WindowTypeHint, GdkWindowTypeHint, decl_prefix GDKMM_API)
-_WRAP_ENUM(WMDecoration, GdkWMDecoration, decl_prefix GDKMM_API)
-_WRAP_ENUM(WMFunction, GdkWMFunction, decl_prefix GDKMM_API)
-_WRAP_ENUM(WindowEdge, GdkWindowEdge, decl_prefix GDKMM_API)
-_WRAP_ENUM(Gravity, GdkGravity, decl_prefix GDKMM_API)
-_WRAP_ENUM(AnchorHints, GdkAnchorHints, decl_prefix GDKMM_API)
-_WRAP_ENUM(FullscreenMode, GdkFullscreenMode, decl_prefix GDKMM_API)
+_WRAP_ENUM(WindowState, GdkWindowState, decl_prefix GDKMM_API, s#^(?=[A-Z])#WINDOW_STATE_#)
+_WRAP_ENUM(WindowType, GdkWindowType, decl_prefix GDKMM_API, s#^(?=[A-Z])#WINDOW_#)
+_WRAP_ENUM(WindowAttributesType, GdkWindowAttributesType, decl_prefix GDKMM_API, s#^(?=[A-Z])#WA_#)
+_WRAP_ENUM(WindowHints, GdkWindowHints, decl_prefix GDKMM_API, s#^(?=[A-Z])#HINT_#)
+_WRAP_ENUM(WindowTypeHint, GdkWindowTypeHint, decl_prefix GDKMM_API, s#^(?=[A-Z])#WINDOW_TYPE_HINT_#)
+_WRAP_ENUM(WMDecoration, GdkWMDecoration, decl_prefix GDKMM_API, s#^(?=[A-Z])#DECOR_#)
+_WRAP_ENUM(WMFunction, GdkWMFunction, decl_prefix GDKMM_API, s#^(?=[A-Z])#FUNC_#)
+_WRAP_ENUM(WindowEdge, GdkWindowEdge, decl_prefix GDKMM_API, s#^(?=[A-Z])#WINDOW_EDGE_#)
+_WRAP_ENUM(Gravity, GdkGravity, decl_prefix GDKMM_API, s#^(?=[A-Z])#GRAVITY_#)
+_WRAP_ENUM(AnchorHints, GdkAnchorHints, decl_prefix GDKMM_API, s#^(?=[A-Z])#ANCHOR_#)
+_WRAP_ENUM(FullscreenMode, GdkFullscreenMode, decl_prefix GDKMM_API, s#^(?=[A-Z])#FULLSCREEN_ON_#)
 
 class GDKMM_API Cursor;
 class GDKMM_API Pixbuf;

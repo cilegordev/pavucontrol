@@ -141,7 +141,7 @@ public:
   _WRAP_PROPERTY("title", Glib::ustring)
   _WRAP_PROPERTY("color", Gdk::Color, deprecated "Use property_rgba() instead.")
   _WRAP_PROPERTY("rgba", Gdk::RGBA)
-  _WRAP_PROPERTY("alpha", guint16) //Todo: Remove this when we remove the "color" property too.
+  _WRAP_PROPERTY("alpha", guint) //Todo: Remove this when we remove the "color" property too.
   _WRAP_PROPERTY("show-editor", bool)
 
   _WRAP_SIGNAL(void color_set(), "color-set")

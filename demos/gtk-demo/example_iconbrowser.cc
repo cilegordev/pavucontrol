@@ -221,7 +221,7 @@ Example_IconBrowser::Example_IconBrowser()
   m_binding_search_button_search_entry = Glib::Binding::bind_property(
     m_search_button.property_active(),
     m_search_bar.property_search_mode_enabled(),
-    Glib::BINDING_BIDIRECTIONAL);
+    Glib::Binding::Flags::BIDIRECTIONAL);
   m_vcontent_box.pack_start(m_scrolled_window);
   m_scrolled_window.set_policy(Gtk::POLICY_NEVER, Gtk::POLICY_AUTOMATIC);
   m_scrolled_window.add(m_icon_view);
@@ -254,7 +254,7 @@ Example_IconBrowser::Example_IconBrowser()
   m_icon_view.signal_item_activated().connect(
     sigc::mem_fun(*this, &Example_IconBrowser::on_icon_view_item_activated));
   m_icon_view.signal_query_tooltip().connect(
-    sigc::mem_fun(*this, &Example_IconBrowser::on_icon_view_query_tooltip));
+    sigc::mem_fun(*this, &Example_IconBrowser::on_icon_view_query_tooltip), true);
   m_search_bar.property_search_mode_enabled().signal_changed().connect(
     sigc::mem_fun(*this, &Example_IconBrowser::on_search_bar_search_mode_enabled_changed));
   m_search_entry.signal_search_changed().connect(
@@ -999,7 +999,7 @@ IconInfoStore::~IconInfoStore()
 
 Glib::RefPtr<IconInfoStore> IconInfoStore::create()
 {
-  return Glib::RefPtr<IconInfoStore>(new IconInfoStore());
+  return Glib::make_refptr_for_instance<IconInfoStore>(new IconInfoStore());
 }
 
 bool IconInfoStore::drag_data_get_vfunc(const Gtk::TreeModel::Path& path,

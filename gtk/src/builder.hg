@@ -568,7 +568,7 @@ public:
        //Create a new C++ instance to wrap the existing C instance:
 
        //Set the output variable. We needed to do this because we can not template the return type.
-       Glib::RefPtr<Gtk::Builder> refThis(this);
+       auto refThis = Glib::make_refptr_for_instance<Gtk::Builder>(this);
        refThis->reference(); //take a copy.
        widget = new T_Widget(pCWidget, refThis, std::forward<Args>(args)...);
        // Don't add reference to widget. That's done only in methods that return

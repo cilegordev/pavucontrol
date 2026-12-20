@@ -26,8 +26,8 @@ namespace Gtk
 {
 
 _CC_INCLUDE(gtk/gtk.h)
-_WRAP_ENUM(SpinButtonUpdatePolicy, GtkSpinButtonUpdatePolicy, decl_prefix GTKMM_API)
-_WRAP_ENUM(SpinType, GtkSpinType, decl_prefix GTKMM_API)
+_WRAP_ENUM(SpinButtonUpdatePolicy, GtkSpinButtonUpdatePolicy, decl_prefix GTKMM_API, s#^(?=[A-Z])#UPDATE_#)
+_WRAP_ENUM(SpinType, GtkSpinType, decl_prefix GTKMM_API, s#^(?=[A-Z])#SPIN_#)
 
 /** @ingroup gtkmmEnums */
 enum { INPUT_ERROR = -1 };

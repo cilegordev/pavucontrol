@@ -27,7 +27,7 @@ typedef struct _GtkCssSection GtkCssSection;
 
 namespace Gtk
 {
-_WRAP_ENUM(CssSectionType, GtkCssSectionType, decl_prefix GTKMM_API)
+_WRAP_ENUM(CssSectionType, GtkCssSectionType, decl_prefix GTKMM_API, s#^(?=[A-Z])#CSS_SECTION_#)
 
 /** Defines a part of a CSS document.
  * Because sections are nested into one another, you can use get_parent()

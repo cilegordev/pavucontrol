@@ -35,7 +35,7 @@ _IS_DEPRECATED // This whole file is deprecated.
 namespace Gtk
 {
 
-_WRAP_ENUM(UIManagerItemType, GtkUIManagerItemType, deprecated "Because Gtk::UIManager is deprecated.", decl_prefix GTKMM_API)
+_WRAP_ENUM(UIManagerItemType, GtkUIManagerItemType, deprecated "Because Gtk::UIManager is deprecated.", decl_prefix GTKMM_API, s#^(?=[A-Z])#UI_MANAGER_#)
 
 /** Constructing menus and toolbars from an XML description.
  *

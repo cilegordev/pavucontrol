@@ -79,7 +79,7 @@ public:
    *
    * @newin{3,12}
    */
-  typedef sigc::slot<void, FlowBox*, FlowBoxChild*> SlotSelectedForeach;
+  typedef sigc::slot<void(FlowBox*, FlowBoxChild*)> SlotSelectedForeach;
 
   /** For instance: bool on_filter(FlowBoxChild* child);
    *
@@ -93,7 +93,7 @@ public:
    *
    * @newin{3,12}
    */
-  typedef sigc::slot<bool, FlowBoxChild*> SlotFilter;
+  typedef sigc::slot<bool(FlowBoxChild*)> SlotFilter;
 
   /** For instance: int on_sort(FlowBoxChild* child1, FlowBoxChild* child2)
    *
@@ -109,7 +109,7 @@ public:
    *
    * @newin{3,12}
    */
-  typedef sigc::slot<int, FlowBoxChild*, FlowBoxChild*> SlotSort;
+  typedef sigc::slot<int(FlowBoxChild*, FlowBoxChild*)> SlotSort;
 
   _WRAP_METHOD(void set_homogeneous(bool homogeneous = true), gtk_flow_box_set_homogeneous)
   _WRAP_METHOD(bool get_homogeneous() const, gtk_flow_box_get_homogeneous)
@@ -231,7 +231,7 @@ public:
    * @eturn A Gtk::Widget that represents @a item.
    */
   template <typename T_item>
-  using SlotCreateWidget = sigc::slot<Gtk::Widget*, const Glib::RefPtr<T_item>&>;
+  using SlotCreateWidget = sigc::slot<Gtk::Widget*(const Glib::RefPtr<T_item>&)>;
 
   /** Binds a Gio::ListModel.
    *
@@ -319,7 +319,7 @@ void FlowBox::bind_list_store(const Glib::RefPtr<Gio::ListStore<T_item>>& store,
   auto slot_copy = new SlotCreateWidget<T_item>(std::forward<T_slot>(slot_create_widget));
 
   gtk_flow_box_bind_model(gobj(),
-    Glib::unwrap(Glib::RefPtr<Gio::ListModel>::cast_static(store)),
+    Glib::unwrap(std::static_pointer_cast<Gio::ListModel>(store)),
     &proxy_bind_list_store_create_widget_callback<T_item>,
     slot_copy, &Glib::destroy_notify_delete<SlotCreateWidget<T_item>>);
 }
@@ -336,7 +336,7 @@ GtkWidget* FlowBox::proxy_bind_list_store_create_widget_callback(void* item, voi
     // class MyObject : public Glib::Object
     // take_copy is true here, because wrap() returns a Glib::RefPtr<>.
     // cobject will be unreferenced when the RefPtr is deleted.
-    Gtk::Widget* widget = slot(Glib::RefPtr<T_item>::cast_dynamic(Glib::wrap(cobject, true)));
+    Gtk::Widget* widget = slot(std::dynamic_pointer_cast<T_item>(Glib::wrap(cobject, true)));
     if (widget)
       return widget->gobj();
   }

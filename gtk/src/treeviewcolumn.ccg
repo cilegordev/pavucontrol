@@ -18,6 +18,8 @@
 #include <gtk/gtk.h>
 #include <gtkmm/treeview_private.h>
 
+#include <gtkmm/cellarea.h>
+
 namespace Gtk
 {
 

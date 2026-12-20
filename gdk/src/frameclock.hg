@@ -26,7 +26,7 @@ extern "C" typedef struct _GdkFrameClock GdkFrameClock;
 
 namespace Gdk
 {
-_WRAP_ENUM(FrameClockPhase, GdkFrameClockPhase, newin "3,24", decl_prefix GDKMM_API)
+_WRAP_ENUM(FrameClockPhase, GdkFrameClockPhase, newin "3,24", decl_prefix GDKMM_API, s#^(?=[A-Z])#FRAME_CLOCK_PHASE_#)
 
 /** Frame clock syncs painting to a window or display.
  *

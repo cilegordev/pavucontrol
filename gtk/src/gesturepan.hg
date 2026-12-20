@@ -22,7 +22,7 @@ _PINCLUDE(gtkmm/private/gesturedrag_p.h)
 
 namespace Gtk
 {
-_WRAP_ENUM(PanDirection, GtkPanDirection, decl_prefix GTKMM_API)
+_WRAP_ENUM(PanDirection, GtkPanDirection, decl_prefix GTKMM_API, s#^(?=[A-Z])#PAN_DIRECTION_#)
 
 /** Pan gesture.
  *

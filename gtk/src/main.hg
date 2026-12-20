@@ -50,7 +50,7 @@ class GTKMM_API Window;
 class GTKMM_API KeySnooperSig
 {
 public:
-  typedef sigc::slot<int, Widget*, GdkEventKey*> SlotType;
+  typedef sigc::slot<int(Widget*, GdkEventKey*)> SlotType;
 
   sigc::connection connect(const SlotType& slot);
 
@@ -255,7 +255,7 @@ _DEPRECATE_IFDEF_START
    * Allows you to channel keypresses to a signal handler
    * without registering with the widget.
    *
-   * @return KeySnooperSig A Signal to which you can connect a sigc::slot< int, Widget *, GdkEventKey * >
+   * @return KeySnooperSig A Signal to which you can connect a sigc::slot<int(Widget *, GdkEventKey *)>
    *
    * It is the responsibility of the snooper to pass the keypress
    * to the widget, however, care must be taken that the keypress is

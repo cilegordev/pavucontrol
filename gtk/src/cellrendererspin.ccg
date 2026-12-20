@@ -17,6 +17,8 @@
 
 #include <gtk/gtk.h>
 
+#include <gtkmm/adjustment.h>
+
 namespace Gtk
 {
 

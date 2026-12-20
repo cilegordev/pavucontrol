@@ -22,7 +22,7 @@ _PINCLUDE(gtkmm/private/eventcontroller_p.h)
 
 namespace Gtk
 {
-_WRAP_ENUM(EventSequenceState, GtkEventSequenceState, decl_prefix GTKMM_API)
+_WRAP_ENUM(EventSequenceState, GtkEventSequenceState, decl_prefix GTKMM_API, s#^(?=[A-Z])#EVENT_SEQUENCE_#)
 
 /** Abstract base class for gestures.
  *

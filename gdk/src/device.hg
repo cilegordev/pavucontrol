@@ -32,11 +32,11 @@ namespace Gdk
 {
 
 _WRAP_ENUM(EventMask, GdkEventMask, decl_prefix GDKMM_API)
-_WRAP_ENUM(InputMode, GdkInputMode, decl_prefix GDKMM_API)
-_WRAP_ENUM(InputSource, GdkInputSource, decl_prefix GDKMM_API)
-_WRAP_ENUM(DeviceType, GdkDeviceType, decl_prefix GDKMM_API)
-_WRAP_ENUM(GrabOwnership, GdkGrabOwnership, decl_prefix GDKMM_API)
-_WRAP_ENUM(GrabStatus, GdkGrabStatus, decl_prefix GDKMM_API)
+_WRAP_ENUM(InputMode, GdkInputMode, decl_prefix GDKMM_API, s#^(?=[A-Z])#MODE_#)
+_WRAP_ENUM(InputSource, GdkInputSource, decl_prefix GDKMM_API, s#^(?=[A-Z])#SOURCE_#)
+_WRAP_ENUM(DeviceType, GdkDeviceType, decl_prefix GDKMM_API, s#^(?=[A-Z])#DEVICE_TYPE_#)
+_WRAP_ENUM(GrabOwnership, GdkGrabOwnership, decl_prefix GDKMM_API, s#^(?=[A-Z])#OWNERSHIP_#)
+_WRAP_ENUM(GrabStatus, GdkGrabStatus, decl_prefix GDKMM_API, s#^(?=[A-Z])#GRAB_#)
 
 class GDKMM_API Display;
 class GDKMM_API Seat;

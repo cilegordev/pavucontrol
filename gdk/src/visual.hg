@@ -31,7 +31,7 @@ namespace Gdk
 
 class GDKMM_API Screen;
 
-_WRAP_ENUM(VisualType, GdkVisualType, , , decl_prefix GDKMM_API)
+_WRAP_ENUM(VisualType, GdkVisualType, , , decl_prefix GDKMM_API, s#^(?=[A-Z])#VISUAL_#)
 
 /** A Gdk::Visual describes a particular video hardware display format.
  * It includes information about the number of bits used for each color, the way the bits are translated into an RGB value

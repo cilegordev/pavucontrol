@@ -32,7 +32,7 @@ typedef struct _GtkScrollableInterface GtkScrollableInterface;
 namespace Gtk
 {
 
-_WRAP_ENUM(ScrollablePolicy, GtkScrollablePolicy, decl_prefix GTKMM_API)
+_WRAP_ENUM(ScrollablePolicy, GtkScrollablePolicy, decl_prefix GTKMM_API, s#^(?=[A-Z])#SCROLL_#)
 
 /** This interface is implemented by widgets with native
  * scrolling ability.

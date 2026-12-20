@@ -147,7 +147,7 @@ int Example_IconView::on_model_sort(const Gtk::TreeModel::iterator& a, const Gtk
   else
   {
     Glib::ustring name_a = row_a[m_columns.display_name];
-    return name_a.compare( row_b[m_columns.display_name] );
+    return name_a.compare( static_cast<Glib::ustring>(row_b[m_columns.display_name]) );
   }
 }
 
@@ -193,7 +193,7 @@ void Example_IconView::fill_store()
       if (name[0] != '.')
       {
         std::string path = Glib::build_filename(m_parent, name);
-        bool is_dir = Glib::file_test(path, Glib::FILE_TEST_IS_DIR);
+        bool is_dir = Glib::file_test(path, Glib::FileTest::IS_DIR);
 
         Glib::ustring display_name = Glib::filename_to_utf8(name);
 

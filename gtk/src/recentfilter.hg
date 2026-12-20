@@ -25,7 +25,7 @@ _PINCLUDE(glibmm/private/object_p.h)
 namespace Gtk
 {
 
-_WRAP_ENUM(RecentFilterFlags, GtkRecentFilterFlags, decl_prefix GTKMM_API)
+_WRAP_ENUM(RecentFilterFlags, GtkRecentFilterFlags, decl_prefix GTKMM_API, s#^(?=[A-Z])#RECENT_FILTER_#)
 
 
 /** RecentFilter can be used to restrict the files being shown
@@ -96,7 +96,7 @@ public:
   };
 
   /// For instance, bool on_custom(const Gtk::RecentFilter::Info& filter_info);
-  typedef sigc::slot<bool, const Info&> SlotCustom;
+  typedef sigc::slot<bool(const Info&)> SlotCustom;
 
   void add_custom(RecentFilterFlags needed, const SlotCustom& slot);
   _IGNORE(gtk_recent_filter_add_custom)

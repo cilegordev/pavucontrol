@@ -27,8 +27,8 @@ _PINCLUDE(glibmm/private/interface_p.h)
 namespace Gtk
 {
 
-_WRAP_ENUM(FileChooserAction, GtkFileChooserAction, decl_prefix GTKMM_API)
-_WRAP_ENUM(FileChooserConfirmation, GtkFileChooserConfirmation, decl_prefix GTKMM_API)
+_WRAP_ENUM(FileChooserAction, GtkFileChooserAction, decl_prefix GTKMM_API, s#^(?=[A-Z])#FILE_CHOOSER_ACTION_#)
+_WRAP_ENUM(FileChooserConfirmation, GtkFileChooserConfirmation, decl_prefix GTKMM_API, s#^(?=[A-Z])#FILE_CHOOSER_CONFIRMATION_#)
 
 //Note that GTK_FILE_SYSTEM_ERROR is not currently public GTK+ API and should
 //never be instantiated by the GTK+ C API.

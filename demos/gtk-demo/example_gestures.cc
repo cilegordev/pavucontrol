@@ -54,7 +54,7 @@ Example_Gestures::Example_Gestures()
   add(m_DrawingArea);
   m_DrawingArea.add_events(Gdk::BUTTON_PRESS_MASK | Gdk::BUTTON_RELEASE_MASK |
                            Gdk::POINTER_MOTION_MASK | Gdk::TOUCH_MASK);
-  m_DrawingArea.signal_draw().connect(sigc::mem_fun(*this, &Example_Gestures::on_drawing_area_draw));
+  m_DrawingArea.signal_draw().connect(sigc::mem_fun(*this, &Example_Gestures::on_drawing_area_draw), true);
 
   // Create gestures.
   m_GestureSwipe = Gtk::GestureSwipe::create(m_DrawingArea);

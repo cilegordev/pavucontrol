@@ -77,7 +77,7 @@ Gtk::Button* Example_FlowBox::create_color_swatch(int swatch_i)
   drawing_area->set_size_request(24, 24);
 
   color_swatch->add(*drawing_area);
-  drawing_area->signal_draw().connect(sigc::bind(sigc::mem_fun(*this, &Example_FlowBox::on_drawing_area_draw), swatch_i));
+  drawing_area->signal_draw().connect(sigc::bind(sigc::mem_fun(*this, &Example_FlowBox::on_drawing_area_draw), swatch_i), true);
 
   return color_swatch;
 }

@@ -44,7 +44,7 @@ namespace
  * been removed. Both the key snooper API and the GtkMainConnectionNode class
  * can be removed in gtk+-4/gtkmm-4.
  */
-class GtkMainConnectionNode
+class GtkMainConnectionNode : public sigc::notifiable
 {
 public:
   // A function taking a connection id, e.g. gtk_timeout_remove().
@@ -52,7 +52,7 @@ public:
 
   explicit GtkMainConnectionNode(const sigc::slot_base& slot);
 
-  static void* notify(void* data);
+  static void notify(sigc::notifiable* data);
 
   // Call this after installing the GTK+ callback.
   void install(guint conn_id, RemoveFunc remove_func, bool has_destroy_notify);
@@ -97,7 +97,7 @@ GtkMainConnectionNode::GtkMainConnectionNode(const sigc::slot_base& slot)
 }
 
 //static:
-void* GtkMainConnectionNode::notify(void* data)
+void GtkMainConnectionNode::notify(sigc::notifiable* data)
 {
   // notification from the sigc++ side ...
 
@@ -121,7 +121,7 @@ void* GtkMainConnectionNode::notify(void* data)
     delete self;
   }
 
-  return nullptr;
+  return;
 }
 
 void GtkMainConnectionNode::install(

@@ -23,7 +23,7 @@ _PINCLUDE(gtkmm/private/box_p.h)
 
 namespace Gtk
 {
-_WRAP_ENUM(ShortcutType, GtkShortcutType, decl_prefix GTKMM_API)
+_WRAP_ENUM(ShortcutType, GtkShortcutType, decl_prefix GTKMM_API, s#^(?=[A-Z])#SHORTCUT_#)
 
 /** Represents a keyboard shortcut in a ShortcutsWindow.
  *

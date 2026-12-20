@@ -27,8 +27,8 @@ _PH_INCLUDE(gtk/gtk.h)
 namespace Gtk
 {
 
-_WRAP_ENUM(CellRendererState, GtkCellRendererState, decl_prefix GTKMM_API)
-_WRAP_ENUM(CellRendererMode, GtkCellRendererMode, decl_prefix GTKMM_API)
+_WRAP_ENUM(CellRendererState, GtkCellRendererState, decl_prefix GTKMM_API, s#^(?=[A-Z])#CELL_RENDERER_#)
+_WRAP_ENUM(CellRendererMode, GtkCellRendererMode, decl_prefix GTKMM_API, s#^(?=[A-Z])#CELL_RENDERER_MODE_#)
 
 /** CellRenderers are used by Gtk::TreeView columns to render the Gtk::TreeModel column data appropriately.
  * They display, and allow editing of, the values of their properties.

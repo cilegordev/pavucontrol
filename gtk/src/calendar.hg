@@ -27,7 +27,7 @@ namespace Gtk
 {
 
 _CC_INCLUDE(gtk/gtk.h)
-_WRAP_ENUM(CalendarDisplayOptions, GtkCalendarDisplayOptions, decl_prefix GTKMM_API)
+_WRAP_ENUM(CalendarDisplayOptions, GtkCalendarDisplayOptions, decl_prefix GTKMM_API, s#^(?=[A-Z])#CALENDAR_#)
 
 /** Display a calendar and/or allow the user to select a date.
  *
@@ -90,7 +90,7 @@ public:
    *
    * @newin{2,14}
    */
-  typedef sigc::slot<Glib::ustring, guint, guint, guint> SlotDetails;
+  typedef sigc::slot<Glib::ustring(guint, guint, guint)> SlotDetails;
 
   /** Installs a function which provides Pango markup with detail information
    * for each day. Examples for such details are holidays or appointments. That

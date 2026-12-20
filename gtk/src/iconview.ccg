@@ -41,6 +41,8 @@ static void proxy_foreach_callback(GtkIconView* /* icon_view */, GtkTreePath* pa
 } //anonymous namespace
 
 
+#include <gtkmm/cellarea.h>
+
 namespace Gtk
 {
 

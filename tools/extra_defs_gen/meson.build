@@ -5,12 +5,12 @@
 # Output: m4_files, install_m4dir
 
 glibmm_generate_extra_defs_dep = cpp_compiler.find_library(
-  'glibmm_generate_extra_defs@0@-2.4'.format(msvc14x_toolset_ver),
+  'glibmm_generate_extra_defs@0@-2.68'.format(msvc14x_toolset_ver),
   required: glibmm_dep.type_name() != 'internal',
 )
 if not glibmm_generate_extra_defs_dep.found()
   glibmm_generate_extra_defs_dep = dependency(
-    '', fallback: ['glibmm-2.4', 'glibmm_generate_extra_defs_dep'],
+    '', fallback: ['glibmm-2.68', 'glibmm_generate_extra_defs_dep'],
   )
 endif
 
@@ -35,6 +35,8 @@ m4_basefiles = [
   'convert_gdk.m4',
   'convert_gtk.m4',
   'convert_gtkmm.m4',
+  'convert_atk.m4',
+  'enum.m4',
 ]
 m4_files = []
 foreach file : m4_basefiles

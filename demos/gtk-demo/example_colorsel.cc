@@ -50,7 +50,7 @@ Example_ColorSel::Example_ColorSel()
 
   // set the color
   m_Color.set_rgba(0, 0, 1, 1);
-  m_DrawingArea.signal_draw().connect(sigc::mem_fun(*this, &Example_ColorSel::on_drawing_area_draw));
+  m_DrawingArea.signal_draw().connect(sigc::mem_fun(*this, &Example_ColorSel::on_drawing_area_draw), true);
 
   m_Frame.add(m_DrawingArea);
 

@@ -33,7 +33,7 @@ _PINCLUDE(gtkmm/private/container_p.h)
 namespace Gtk
 {
 
-_WRAP_ENUM(IconViewDropPosition, GtkIconViewDropPosition, decl_prefix GTKMM_API)
+_WRAP_ENUM(IconViewDropPosition, GtkIconViewDropPosition, decl_prefix GTKMM_API, s#^(?=[A-Z])#ICON_VIEW_#)
 
 /** The IconView provides an alternative view of a list model.
  * It displays the model as a grid of icons with labels.
@@ -152,7 +152,7 @@ public:
   /** For instance,
    * void on_foreach(const Gtk::TreeModel::Path& path);
    */
-  typedef sigc::slot<void, const TreeModel::Path&> SlotForeach;
+  typedef sigc::slot<void(const TreeModel::Path&)> SlotForeach;
 
   /** Calls a function for each selected icon. Note that the model or
   * selection cannot be modified from within this function.
