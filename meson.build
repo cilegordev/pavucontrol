@@ -105,25 +105,25 @@ install_pkgconfigdir = install_libdir / 'pkgconfig'
 
 # cairomm and glibmm recently gained Meson build support, so we look
 # for their pkg-config files on Visual Studio, too
-cairomm_req = '>= 1.15.1'
+cairomm_req = '>= 1.12.0'
 glibmm_req = '>= 2.68.0'
 
 # Pango supported pkg-config files on MSVC files for a good while,
 # so just use that
-pangocairo_req = '>= 1.54.0'
+pangocairo_req = '>= 1.50.0'
 pangocairo_dep = dependency('pangocairo', version: pangocairo_req)
 
 glibmm_req_minor_ver = '68'
-cairomm_req_minor_ver = '16'
+cairomm_api_version = '1.0'
 
-cairomm_dep = dependency('cairomm-1.@0@'.format(cairomm_req_minor_ver), version: cairomm_req)
+cairomm_dep = dependency('cairomm-@0@'.format(cairomm_api_version), version: cairomm_req)
 glibmm_dep = dependency('glibmm-2.@0@'.format(glibmm_req_minor_ver), version: glibmm_req)
 giomm_dep = dependency('giomm-2.@0@'.format(glibmm_req_minor_ver), version: glibmm_req)
 
 pangomm_build_dep = [giomm_dep, cairomm_dep, pangocairo_dep]
 pangomm_pc_requires = [
   'giomm-2.@0@'.format(glibmm_req_minor_ver) + glibmm_req,
-  'cairomm-1.@0@'.format(cairomm_req_minor_ver) + cairomm_req,
+  'cairomm-@0@'.format(cairomm_api_version) + cairomm_req,
   'pangocairo' + pangocairo_req,
 ]
 

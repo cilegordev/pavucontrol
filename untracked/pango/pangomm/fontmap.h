@@ -195,6 +195,7 @@ public:
   Glib::RefPtr<const FontFamily> get_family(const Glib::ustring& name) const;
 
   
+#if PANGO_VERSION_CHECK(1, 52, 0)
   /** Returns a new font that is like @a font, except that its size
    * is multiplied by @a scale, its backend-dependent configuration
    * (e.g.\ cairo font options) is replaced by the one in @a context,
@@ -209,6 +210,7 @@ public:
    * @return The modified font.
    */
   Glib::RefPtr<Font> reload_font(const Glib::RefPtr<Font>& font, double scale, const Glib::RefPtr<Context>& context =  {}, const Glib::ustring& variations =  {}) const;
+#endif
 
   /** The type of items contained in this list.
    * 

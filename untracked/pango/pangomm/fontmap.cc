@@ -194,10 +194,12 @@ Glib::RefPtr<const FontFamily> FontMap::get_family(const Glib::ustring& name) co
   return const_cast<FontMap*>(this)->get_family(name);
 }
 
+#if PANGO_VERSION_CHECK(1, 52, 0)
 Glib::RefPtr<Font> FontMap::reload_font(const Glib::RefPtr<Font>& font, double scale, const Glib::RefPtr<Context>& context, const Glib::ustring& variations) const
 {
   return Glib::wrap(pango_font_map_reload_font(const_cast<PangoFontMap*>(gobj()), Glib::unwrap(font), scale, Glib::unwrap(context), variations.empty() ? nullptr : variations.c_str()));
 }
+#endif
 
 
 static_assert(Glib::Traits::ValueCompatibleWithWrapProperty<GType>::value,

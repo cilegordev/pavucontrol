@@ -9,7 +9,7 @@ tag_file_modules = [
   'mm-common-libstdc++',
   'sigc++-3.0',
   'glibmm-2.68',
-  'cairomm-1.16',
+  'cairomm-1.0',
 ]
 doxygen_tagfiles = ''
 doxygen_tag_targets = []

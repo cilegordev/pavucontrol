@@ -215,6 +215,7 @@ public:
 
 public:
   
+#if PANGO_VERSION_CHECK(1, 54, 0)
   /** Returns the character offset of the item from the beginning
    * of the itemized text.
    * 
@@ -228,6 +229,7 @@ public:
    * of the itemized text, or -1.
    */
   int get_char_offset() const;
+#endif
   
   /** Modifies @a orig to cover only the text after @a split_index, and
    * returns a new item that covers the text before @a split_index that
